@@ -9,7 +9,7 @@
 仓库地址：
 
 ```
-https://github.com/WhyChill0544/relic-exhibition.git
+https://github.com/WhyChill0544/Web-Restful.git
 ```
 
 私有仓库，需要组长先把你加为协作者，并去邮箱点接受邀请。
