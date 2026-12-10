@@ -44,3 +44,5 @@ out/
 
 ### Teacher git backup (local only) ###
 _teacher-git-backup-*/
+
+_acceptance/
