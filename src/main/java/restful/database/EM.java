@@ -21,10 +21,9 @@ public class EM {
         return entityManager;
     }
 
-    public static Boolean test() {
+    public static Boolean test(){
         return EM.getEntityManager().isOpen();
     }
-
     public static void main(String[] args) {
         System.out.println(EM.getEntityManager().isOpen());
     }
