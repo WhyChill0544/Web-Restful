@@ -1,0 +1,22 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration name="Web-Restful Tomcat" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 10.0.27" ALTERNATIVE_JRE_ENABLED="false">
+    <option name="OPEN_IN_BROWSER" value="true" />
+    <option name="OPEN_IN_BROWSER_URL" value="http://127.0.0.1:8080/restful/api/my/hello" />
+    <deployment>
+      <artifact name="restful:war exploded">
+        <settings>
+          <option name="CONTEXT_PATH" value="/restful" />
+        </settings>
+      </artifact>
+    </deployment>
+    <server-settings>
+      <option name="HTTP_PORT" value="8080" />
+    </server-settings>
+    <method v="2">
+      <option name="Make" enabled="true" />
+      <option name="BuildArtifacts" enabled="true">
+        <artifact name="restful:war exploded" />
+      </option>
+    </method>
+  </configuration>
+</component>

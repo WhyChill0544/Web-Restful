@@ -20,7 +20,7 @@ Windows 下准备好 Git、IntelliJ IDEA、JDK 21、SQL Server、SSMS 和 Tomcat
 
 ## 用 IDEA 克隆项目
 
-在欢迎页点 **Clone Repository**（旧版为 **Get from VCS**），选 URL，粘贴仓库地址，选择空目录后点 **Clone**。
+在欢迎页点 **克隆仓库（Clone Repository）**，选 URL，粘贴仓库地址，选择空目录后点 **Clone**。
 
 ```text
 https://github.com/WhyChill0544/Web-Restful.git
@@ -50,10 +50,18 @@ https://github.com/WhyChill0544/Web-Restful.git
 
 ## 启动 Tomcat
 
-1. 在 IDEA 打开 `Run → Edit Configurations → + → Tomcat Server → Local`。
-2. 在 **Server** 页点 **Configure**，选 Tomcat 根目录，JRE 选 21，HTTP 端口填 `8080`。
-3. 在 **Deployment** 页点 `+ → Artifact → restful:war exploded`，将 **Application context** 改为 `/restful`。
-4. 点 **OK** 并启动，访问 [hello 接口](http://127.0.0.1:8080/restful/api/my/hello)。其他示例请求见 [HTTP_Test.http](test/HTTP_Test.http)。
+1. 等 Maven 同步完成，点 IDEA 顶部 **「当前文件」旁的下拉箭头**，选择 [Web-Restful Tomcat](.run/Web-Restful-Tomcat.run.xml)。
+2. 如果提示缺少应用程序服务器，打开「运行 → 编辑配置」，选中这项配置，在「服务器 → 应用程序服务器 → 配置」里添加本机 Tomcat。选择包含 `bin` 和 `conf` 的安装目录，服务器名称填 `Tomcat 10.0.27`，保存即可。
+3. 点绿色 ▶ 运行。部署完成后浏览器会打开 [hello 接口](http://127.0.0.1:8080/restful/api/my/hello)。其他示例见 [HTTP_Test.http](test/HTTP_Test.http)。
+
+<details>
+<summary>下拉菜单里没有共享配置，或提示找不到部署工件</summary>
+
+- 刚拉取代码时，确认项目根目录有 `.run/Web-Restful-Tomcat.run.xml`，重新打开项目。使用原生 Tomcat 集成需要 IDEA 的应用程序服务器和 Tomcat 插件支持。
+- 工件缺失时，在 Maven 面板重新加载项目。到「运行 → 编辑配置 → Web-Restful Tomcat → 部署」核对工件 `restful:war exploded` 和上下文 `/restful`。HTTP 端口为 `8080`，同一时间只启动一个项目副本。
+- 本机安装路径只在 IDEA 的应用程序服务器设置里填写，不要写入共享文件。
+
+</details>
 
 <details>
 <summary>IDEA 里找不到 Tomcat Server？用 PowerShell 手动部署</summary>
