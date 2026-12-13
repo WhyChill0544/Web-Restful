@@ -6,11 +6,9 @@
 
 <a id="clone"></a>
 
-## 1. 在 IDEA 登录 GitHub 并克隆项目
+## 1. 在 IDEA 克隆项目
 
-1. 按 `Ctrl + Alt + S` 打开设置，进入「版本控制 → GitHub」。
-2. 点 **＋ → 通过 GitHub 登录**，在浏览器用受邀账号登录并授权。回到 IDEA，确认列表里有自己的账号。
-3. 在 IDEA 首页点「克隆仓库」，选 URL，粘贴下面的地址，选一个空目录，点「克隆」。
+在 IDEA 首页点「克隆仓库」，粘贴下面的 URL，选择空目录，点「克隆」。如果提示登录 GitHub，用受邀账号授权即可。
 
 ```text
 https://github.com/WhyChill0544/Web-Restful.git
@@ -64,4 +62,4 @@ https://github.com/WhyChill0544/Web-Restful.git
 
 先提交手头改动，切到 `main` 按 `Ctrl + T`。再切回自己的分支，点分支菜单中的 `main` →「将 main 合并到当前分支」。
 
-[分工、PR 审核与冲突处理](协作说明.md) · [IDEA 登录 GitHub 官方说明](https://www.jetbrains.com/help/idea/set-up-a-github-account.html)
+[分工、PR 审核与冲突处理](协作说明.md)
