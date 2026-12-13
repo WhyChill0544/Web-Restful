@@ -22,6 +22,13 @@
             <groupId>org.jboss.resteasy</groupId>
             <artifactId>resteasy-servlet-initializer</artifactId>
             <version>6.2.8.Final</version>
+            <!-- Hibernate 已提供 Jandex 3，避免旧版覆盖 Indexer.indexWithSummary。 -->
+            <exclusions>
+                <exclusion>
+                    <groupId>org.jboss</groupId>
+                    <artifactId>jandex</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <!-- https://mvnrepository.com/artifact/org.jboss.weld.servlet/weld-servlet-core required-->
