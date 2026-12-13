@@ -17,11 +17,11 @@
 在老师提供的基础工程上开发，保留 **Java + RESTEasy + jQuery + Hibernate ORM + SQL Server**。
 
 - **后端**沿用 RESTEasy 和 `jakarta.ws.rs`，禁止引入 Spring Boot、Spring MVC 或另建后端工程。
-- **业务接口**只用 `@POST`、`@Path`、`@Consumes`、`@Produces` 这四种 REST 注解，查询也用 POST。`MyAPI` 和 `TestAPI` 的 `@GET` 仅供连通性检查。此限制不适用于 JPA 实体映射或已有的 `@ApplicationPath`。
+- **业务接口**允许使用的 REST 注解仅限 `@POST`、`@Path`、`@Consumes`、`@Produces` 和 `@Context`。查询也用 POST。`MyAPI` 和 `TestAPI` 的 `@GET` 仅供连通性检查。此限制不适用于 JPA 实体映射或已有的 `@ApplicationPath`。
 - **数据库**通过 JPA / Hibernate 访问 SQL Server。不要用 MyBatis、原生 JDBC 或 MySQL 替换现有方案。
 - **前端**使用 HTML、自写 CSS、JavaScript 和项目已有的 jQuery、jQuery Templates。不要引入 Vue、React、Axios、Bootstrap 等。
 - **第三方资源**只用基础工程已有或课程明确允许的代码组件。禁止额外引入 JAR、JS、CSS 等，使用 CDN 或复制第三方库源码也一样。图片、字体、视频等非代码素材可以使用。
-- **图片上传**允许按课程要求补充 `org.jboss.resteasy:resteasy-multipart-provider:6.2.8.Final`。前端用 jQuery 和 `FormData`，后端用 `@Consumes("multipart/form-data")` 和 `MultipartFormDataInput`。课程示例出现了 `@Context`，但文字只允许上述四种 REST 注解。默认不用 `@Context`，确需使用时先提醒组员核实。
+- **图片上传**允许按课程要求补充 `org.jboss.resteasy:resteasy-multipart-provider:6.2.8.Final`。前端用 jQuery 和 `FormData`，后端用 `@Consumes("multipart/form-data")` 和 `MultipartFormDataInput`。需要访问请求对象时，可用 `@Context HttpServletRequest request`。
 
 ## 在现有工程中实现
 
