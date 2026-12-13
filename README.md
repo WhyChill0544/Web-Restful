@@ -31,10 +31,8 @@ https://github.com/WhyChill0544/Web-Restful.git
 
 刚克隆时，IDEA 顶部显示的 **Tomcat-Template** 是共享运行模板。按下面的步骤配置一次即可。
 
-1. 点顶部 `Tomcat-Template` 旁的下拉箭头 →「编辑配置」，选中模板，点「复制配置」。
-2. 将副本命名为 `Web-Restful Tomcat`，取消勾选「存储为项目文件」。
-3. 在「服务器」页打开 **「应用程序服务器」下拉框，选择自己电脑上的 Tomcat**，例如 `Tomcat 10.0.27`。没找到自己的版本时，点「配置 → ＋ → Tomcat 服务器」，选择本机 Tomcat 安装目录。
-4. 点「确定」，在顶部选 `Web-Restful Tomcat`，点 ▶。打开 [hello 接口](http://127.0.0.1:8080/restful/api/my/hello)，看到 **`hello, world!`** 就成功了。
+1. 在「服务器」页打开 **「应用程序服务器」下拉框，选择自己电脑上的 Tomcat**，例如 `Tomcat 10.0.27`。没找到自己的版本时，点「配置 → ＋ → Tomcat 服务器」，选择本机 Tomcat 安装目录。
+2. 点「确定」，再点顶部的 ▶ 运行。打开 [hello 接口](http://127.0.0.1:8080/restful/api/my/hello)，看到 **`hello, world!`** 就成功了。
 
 <details>
 <summary>找不到 Tomcat 或启动后出现 404？</summary>
