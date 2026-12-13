@@ -50,18 +50,20 @@ https://github.com/WhyChill0544/Web-Restful.git
 
 ## 启动 Tomcat
 
-1. 等 Maven 同步完成，在 IDEA 顶部「当前文件」下拉菜单中选 **[Web-Restful Tomcat](.run/Web-Restful-Tomcat.run.xml)**。
-2. 首次使用时，打开「运行 → 编辑配置 → Web-Restful Tomcat → 服务器」，在「应用程序服务器」旁点「配置」。点 **+ → Tomcat 服务器**，选择本机包含 `bin` 和 `conf` 的 Tomcat 安装目录，名称填 **`Web-Restful-Server`**。已有同名服务器可直接选用。
-3. 保存后点绿色 ▶ 运行。部署完成后浏览器会打开 [hello 接口](http://127.0.0.1:8080/restful/api/my/hello)。其他示例见 [HTTP_Test.http](test/HTTP_Test.http)。
+第一次运行时，在 IDEA 打开「运行 → 编辑配置」。已有个人配置 `Web-Restful Tomcat` 的组员直接从第 2 步开始。
 
-组员只需统一 IDEA 中的服务器名称，安装目录可以不同。JDK 21 下已用 Tomcat 10.1.63 和 10.0.27 分别验证部署及三个示例请求。
+1. 选中 [Tomcat-Template](.run/Tomcat-Template.run.xml)，点「复制配置」。将副本命名为 `Web-Restful Tomcat`，取消勾选副本右上角的「存储为项目文件」，保留原模板。
+2. 在副本的「服务器」页，展开 **「应用程序服务器」下拉框，选择自己电脑上的 Tomcat**（例如 `Tomcat 10.0.27`）。无需改名。列表里没有自己的 Tomcat 时，再点「配置 → + → Tomcat 服务器」，选择包含 `bin` 和 `conf` 的安装目录。
+3. 点「确定」，在顶部选择 `Web-Restful Tomcat`，点绿色 ▶ 运行。部署完成后打开 [hello 接口](http://127.0.0.1:8080/restful/api/my/hello)。其他示例见 [HTTP_Test.http](test/HTTP_Test.http)。
+
+如果 IDEA 询问是否将个人配置 `Web-Restful Tomcat.run.xml` 添加到 Git，点「取消」。这不会撤销你的服务器选择。
 
 <details>
 <summary>下拉菜单里没有共享配置，或提示找不到部署工件</summary>
 
-- 刚拉取代码时，确认项目根目录有 `.run/Web-Restful-Tomcat.run.xml`，重新打开项目。使用原生 Tomcat 集成需要 IDEA 的应用程序服务器和 Tomcat 插件支持。
+- 刚拉取代码时，确认项目根目录有 `.run/Tomcat-Template.run.xml`，重新打开项目。使用原生 Tomcat 集成需要 IDEA 的应用程序服务器和 Tomcat 插件支持。
 - 工件缺失时，在 Maven 面板重新加载项目。到「运行 → 编辑配置 → Web-Restful Tomcat → 部署」核对工件 `restful:war exploded` 和上下文 `/restful`。HTTP 端口为 `8080`，同一时间只启动一个项目副本。
-- 本机安装路径只在 IDEA 的应用程序服务器设置里填写，不要写入共享文件。
+- JDK 21 下已用 Tomcat 10.1.63 和 10.0.27 分别验证部署及三个示例请求。
 
 </details>
 

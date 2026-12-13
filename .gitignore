@@ -47,3 +47,6 @@ _acceptance/
 
 ### 本地数据库配置（含密码，不入库）###
 src/main/resources/META-INF/persistence.xml
+
+### 本机 Tomcat 运行配置 ###
+/.run/Web-Restful Tomcat.run.xml

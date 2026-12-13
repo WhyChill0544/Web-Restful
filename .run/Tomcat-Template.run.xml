@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration name="Web-Restful Tomcat" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Web-Restful-Server" ALTERNATIVE_JRE_ENABLED="false">
+  <configuration name="Tomcat-Template" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" ALTERNATIVE_JRE_ENABLED="false">
     <option name="OPEN_IN_BROWSER" value="true" />
     <option name="OPEN_IN_BROWSER_URL" value="http://127.0.0.1:8080/restful/api/my/hello" />
     <deployment>
