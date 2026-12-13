@@ -1,6 +1,6 @@
 # 文物展系统
 
-新组员先接受 GitHub 仓库邀请，再按下面三步运行项目。已有项目？直接看[日常提交](#work)。
+新组员先接受 GitHub 仓库邀请，再按下面三步运行项目。
 
 准备好 Git、IntelliJ IDEA、JDK 21、SQL Server 和 Tomcat 10。
 
@@ -61,5 +61,3 @@ https://github.com/WhyChill0544/Web-Restful.git
 **同步其他组员的代码**
 
 先提交手头改动，切到 `main` 按 `Ctrl + T`。再切回自己的分支，点分支菜单中的 `main` →「将 main 合并到当前分支」。
-
-[分工、PR 审核与冲突处理](协作说明.md)
