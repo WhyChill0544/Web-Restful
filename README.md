@@ -14,7 +14,7 @@
 
 《Web 服务与 RESTful 技术》课程大作业，使用 Java、RESTEasy、Hibernate ORM、SQL Server 和 jQuery。当前为基础工程，尚无展览首页。
 
-Windows 下准备好 Git、IntelliJ IDEA、JDK 21、SQL Server、SSMS 和 Tomcat 10.0.27。项目自带 Maven Wrapper。
+Windows 下准备好 Git、IntelliJ IDEA、JDK 21、SQL Server、SSMS 和 Tomcat。新安装推荐 [Tomcat 10.1.x](https://tomcat.apache.org/download-10.cgi)。项目自带 Maven Wrapper。
 
 <a id="clone"></a>
 
@@ -50,9 +50,11 @@ https://github.com/WhyChill0544/Web-Restful.git
 
 ## 启动 Tomcat
 
-1. 等 Maven 同步完成，点 IDEA 顶部 **「当前文件」旁的下拉箭头**，选择 [Web-Restful Tomcat](.run/Web-Restful-Tomcat.run.xml)。
-2. 如果提示缺少应用程序服务器，打开「运行 → 编辑配置」，选中这项配置，在「服务器 → 应用程序服务器 → 配置」里添加本机 Tomcat。选择包含 `bin` 和 `conf` 的安装目录，服务器名称填 `Tomcat 10.0.27`，保存即可。
-3. 点绿色 ▶ 运行。部署完成后浏览器会打开 [hello 接口](http://127.0.0.1:8080/restful/api/my/hello)。其他示例见 [HTTP_Test.http](test/HTTP_Test.http)。
+1. 等 Maven 同步完成，在 IDEA 顶部「当前文件」下拉菜单中选 **[Web-Restful Tomcat](.run/Web-Restful-Tomcat.run.xml)**。
+2. 首次使用时，打开「运行 → 编辑配置 → Web-Restful Tomcat → 服务器」，在「应用程序服务器」旁点「配置」。点 **+ → Tomcat 服务器**，选择本机包含 `bin` 和 `conf` 的 Tomcat 安装目录，名称填 **`Web-Restful-Server`**。已有同名服务器可直接选用。
+3. 保存后点绿色 ▶ 运行。部署完成后浏览器会打开 [hello 接口](http://127.0.0.1:8080/restful/api/my/hello)。其他示例见 [HTTP_Test.http](test/HTTP_Test.http)。
+
+组员只需统一 IDEA 中的服务器名称，安装目录可以不同。JDK 21 下已用 Tomcat 10.1.63 和 10.0.27 分别验证部署及三个示例请求。
 
 <details>
 <summary>下拉菜单里没有共享配置，或提示找不到部署工件</summary>
@@ -76,7 +78,7 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 看到 `BUILD SUCCESS` 后，将 `target\restful-1.0-SNAPSHOT.war` 复制到已停止的项目专用 Tomcat 的 `webapps` 目录，副本命名为 `restful.war`。在同一终端启动服务，再访问上面的 hello 接口。
 
 ```powershell
-& 'D:\tomcat-10.0.27\bin\catalina.bat' run
+& 'D:\apache-tomcat-10.1.63\bin\catalina.bat' run
 ```
 
 按 `Ctrl+C` 停止。代码或配置变更后重新打包、替换并启动。WAR 可能含数据库密码，请勿分享。
