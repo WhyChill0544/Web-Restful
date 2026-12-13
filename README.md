@@ -8,7 +8,7 @@
 2. [连接本机数据库](#db)，运行数据库检查，确认控制台出现 **`DB_OK:restful`**。
 3. [启动 Tomcat](#run)，打开示例接口，确认浏览器显示 **`hello, world!`**。
 
-两项检查都通过后，告诉组长环境已就绪。领到任务后，从[日常开发与提交](#work)开始。
+两项检查都通过后，和其他组员商量好分工，就可以开始[日常开发与提交](#work)。
 
 ## 开发环境
 
@@ -88,7 +88,7 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 
 ## 日常开发与提交
 
-以分类管理任务为例。**在自己的任务分支写代码，由组长通过 PR 合入 `main`。**
+每位组员都在自己的任务分支开发，通过 PR 把代码合入 `main`。下面以分类管理为例。
 
 | 步骤 | IDEA 操作（Windows 默认快捷键） |
 | --- | --- |
@@ -101,11 +101,11 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 
 ### 在 GitHub 申请合并
 
-打开 [New pull request](https://github.com/WhyChill0544/Web-Restful/compare)，选 `base: main` 和 `compare: feature/category`。核对改动，填写标题、完成内容和测试结果，点 **Create pull request**，把链接发给组长。
+打开 [New pull request](https://github.com/WhyChill0544/Web-Restful/compare)，选 `base: main` 和 `compare: feature/category`。核对改动，填写标题、完成内容和测试结果，点 **Create pull request**，把链接发到群里，请其他组员帮忙检查。
 
 <a id="sync"></a>
 
-### 同步队友已合并的代码
+### 同步已合并的代码
 
 `Ctrl+T` 只更新当前分支。先在自己的分支提交手头改动，再按表格第一行更新 `main`。需要把新代码带回任务分支时，切回 `feature/category`，在分支菜单选本地 `main` → **Merge 'main' into 'feature/category'**。
 
