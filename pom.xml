@@ -103,6 +103,13 @@
             <version>6.2.8.Final</version>
         </dependency>
 
+        <!-- 第 12 章文物展图片上传 -->
+        <dependency>
+            <groupId>org.jboss.resteasy</groupId>
+            <artifactId>resteasy-multipart-provider</artifactId>
+            <version>6.2.8.Final</version>
+        </dependency>
+
         <!-- https://mvnrepository.com/artifact/org.eclipse.parsson/parsson required-->
         <dependency>
             <groupId>org.eclipse.parsson</groupId>
