@@ -63,6 +63,21 @@ Content-Type: application/json;charset=UTF-8
 
 {"id": 99999, "categoryId": 1}
 
+### 上传分类图标，预期 code=0。请替换为测试分类 ID 和自己的图片路径
+POST http://127.0.0.1:8080/restful/api/upload/category
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryTest
+
+------WebKitFormBoundaryTest
+Content-Disposition: form-data; name="id"
+
+99999
+------WebKitFormBoundaryTest
+Content-Disposition: form-data; name="file"; filename="test.png"
+Content-Type: image/png
+
+< C:\path\to\test.png
+------WebKitFormBoundaryTest--
+
 ### 上传展品图片，预期 code=0
 ### id 和 categoryId 都是必填：缺少 categoryId、categoryId 非正整数或与展品实际归属不一致都会被拒绝
 ### 文件路径请改成自己的测试图片；此请求会写入磁盘与数据库，测完请删除测试展品

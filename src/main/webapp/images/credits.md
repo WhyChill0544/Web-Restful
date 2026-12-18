@@ -25,3 +25,10 @@
 | `z-004.jpg` | 青铜觚 | [克利夫兰艺术博物馆 1960.43（CC0）](https://clevelandart.org/art/1960.43) |
 
 展名使用 [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) 的本地字形子集，许可见 [OFL.txt](../fonts/OFL.txt)。
+
+## 展签参考
+
+克利夫兰艺术博物馆藏品及两件刻辞牛骨、白陶刻纹豆见上表。其余展签参考以下馆藏说明，结合展图撰写。
+
+- 中国国家博物馆 [妇好鸮尊](https://www.chnmuseum.cn/zp/zpml/kgfjp/202107/t20210728_250872.shtml)、[四羊方尊](https://www.chnmuseum.cn/portals/0/web/zt/100n/guobao_content-8.html?id=30)、[后母戊方鼎](https://www.chnmuseum.cn/zp/zpml/kgfjp/202008/t20200824_247255.shtml)、[玉凤](https://www.chnmuseum.cn/zp/zpml/kgfjp/202107/t20210728_250891.shtml)、[侑于上甲刻辞卜甲](https://www.chnmuseum.cn/portals/0/web/zt/nmcinthesky/test/wwlist.html)、[虹的刻辞释读](https://www.chnmuseum.cn/zp/zpml/kgfjp/202208/t20220829_257109.shtml)。
+- 故宫博物院 [白陶刻几何纹瓿](https://www.dpm.org.cn/collection/ceramic/227562.html)、[白陶刻饕餮纹双系壶](https://www.dpm.org.cn/collection/ceramic/227471.html)。

@@ -6,6 +6,8 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.IOUtils;
 import org.jboss.resteasy.plugins.providers.multipart.InputPart;
 import org.jboss.resteasy.plugins.providers.multipart.MultipartFormDataInput;
 import restful.bean.Result;
@@ -21,7 +23,6 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.InputStream;
-import java.nio.file.Files;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -213,14 +214,9 @@ public class UploadAPI {
         try (InputStream in = part.getBody(InputStream.class, null)) {
             if (in == null) throw new IllegalArgumentException("请选择要上传的图片");
             ByteArrayOutputStream buf = new ByteArrayOutputStream();
-            byte[] chunk = new byte[8192];
-            long total = 0;
-            int n;
-            while ((n = in.read(chunk)) != -1) {
-                total += n;
-                if (total > MAX_BYTES) throw new IllegalArgumentException("图片不能超过 5 MB");
-                buf.write(chunk, 0, n);
-            }
+            // 多读一个字节即可区分刚好 5 MB 与超出限制。
+            if (IOUtils.copyLarge(in, buf, 0, MAX_BYTES + 1) > MAX_BYTES)
+                throw new IllegalArgumentException("图片不能超过 5 MB");
             bytes = buf.toByteArray();
         }
 
@@ -242,13 +238,12 @@ public class UploadAPI {
     /** 校验通过后落盘, 返回数据库里保存的键 (带 upload: 前缀) */
     private String storeImage(byte[] bytes, String subDir) throws Exception {
         File dir = new File(ROOT, subDir);
-        if (!dir.exists() && !dir.mkdirs()) throw new IllegalStateException("无法创建上传目录");
 
         String fileName = UUID.randomUUID().toString().replace("-", "") + sniffExtension(bytes);
         File target = new File(dir, fileName);
 
         try {
-            Files.write(target.toPath(), bytes);
+            FileUtils.writeByteArrayToFile(target, bytes);
         } catch (Exception e) {
             target.delete();
             throw e;

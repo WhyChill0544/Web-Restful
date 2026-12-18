@@ -4,7 +4,7 @@
    文件上传用 FormData + $.ajax (processData / contentType 置 false).
    ============================================================ */
 
-$(function () {
+$(document).ready(function () {
 
     var basePath = $("body").data("base") || "";
 
@@ -106,12 +106,17 @@ $(function () {
 
     // 按顺序加载缩略图，刷新分类后停止旧队列。
     function loadNavPhotos(categories, index) {
-        if (categories !== state.categories || index >= categories.length) return;
+        if (categories !== state.categories) return;
+        if (index >= categories.length) {
+            $("#enterHall").prop("disabled", false);
+            return;
+        }
         var c = categories[index];
         function next() { loadNavPhotos(categories, index + 1); }
         request("post", api("/exhibit/list"), { categoryId: c.id }, function (res) {
             if (categories === state.categories && res && res.code === 0 && state.currentCategory !== c) {
                 setCategoryPhoto(c, res.data || []);
+                if (c.firstPhoto) $("#enterHall").prop("disabled", false);
             }
             next();
         }, next, true);
@@ -128,7 +133,7 @@ $(function () {
             $wrap.append($a);
             setCategoryPhoto(c);
         });
-        $("#enterHall").prop("disabled", false);
+        $("#enterHall").prop("disabled", state.categories.length > 0);
         markActiveNav();
     }
 
@@ -231,12 +236,47 @@ $(function () {
         return state.exhibits[state.index];
     }
 
+    // 只从惰性模板读取文本和允许的标签，不把粘贴的节点、样式或事件带入展板。
+    function renderDescription(source) {
+        var target = document.getElementById("exhibitDesc");
+        var template = document.createElement("template");
+        template.innerHTML = source;
+        var allowed = ["p", "div", "br", "span", "strong", "b", "em", "i", "u", "mark", "sub", "sup", "ul", "ol", "li", "a"];
+        var skip = ["script", "style", "noscript", "iframe", "object", "template", "svg", "math"];
+
+        function copyChildren(from, into) {
+            from.childNodes.forEach(function (node) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    into.appendChild(document.createTextNode(node.data));
+                    return;
+                }
+                if (node.nodeType !== Node.ELEMENT_NODE || skip.includes(node.localName)) return;
+                var tag = node.localName;
+                var href = (node.getAttribute("href") || "").trim();
+                if (!allowed.includes(tag) || (tag === "a" && !/^https?:\/\//i.test(href))) {
+                    copyChildren(node, into);
+                    return;
+                }
+                var clean = document.createElement(tag);
+                if (tag === "a") {
+                    clean.href = href;
+                    clean.target = "_blank";
+                    clean.rel = "noopener noreferrer";
+                }
+                copyChildren(node, clean);
+                into.appendChild(clean);
+            });
+        }
+        target.replaceChildren();
+        copyChildren(template.content, target);
+        target.scrollTop = 0;
+    }
+
     function renderBoard() {
         var cat = state.currentCategory;
         var item = currentExhibit();
         var total = state.exhibits.length;
 
-        $("#boardTitle").text(cat ? cat.title : "");
         $("#boardCounter").text(total ? (state.index + 1) + " / " + total : "0 / 0");
         $("#exhibitCategory").text(cat ? cat.title : "—");
 
@@ -254,7 +294,6 @@ $(function () {
             $("#exhibitId").text("—");
             $("#exhibitCode").text("—");
             $("#exhibitDesc").text("");
-            $("#exhibitStamp").addClass("hidden").text("");
         } else {
             var url = item.photo ? assetUrl(item.photo) : "";
             if (url) {
@@ -267,11 +306,7 @@ $(function () {
             $("#exhibitName").text(item.name);
             $("#exhibitId").text(item.id);
             $("#exhibitCode").text(item.code);
-            $("#exhibitDesc").text(item.description || "");
-            // 印章只显示编号前缀, 编号本身在下方字段里完整列出
-            var stamp = String(item.code || "");
-            var dash = stamp.indexOf("-");
-            $("#exhibitStamp").text(dash > 0 ? stamp.substring(0, dash) : stamp).removeClass("hidden");
+            renderDescription(item.description || "");
         }
 
         // 首尾边界与空状态
@@ -288,7 +323,6 @@ $(function () {
     function openCategory(category) {
         state.currentCategory = category;
         show("viewBoard");
-        $("#boardTitle").text(category.title);
         // 清掉上一类的展品与任何未确认的选图, 避免闪烁旧数据或换错图
         state.exhibits = [];
         state.index = 0;
@@ -302,6 +336,7 @@ $(function () {
     // hideEditors 会连同已选文件一起清空:
     // 否则给 A1 选好图后切到 A2 再点上传, 会把 A1 的图传到 A2.
     function hideEditors() {
+        $(".board").prop("inert", false);
         $("#exhibitEditor").addClass("hidden");
         resetUploadEditors();
     }
@@ -331,6 +366,7 @@ $(function () {
 
         $panel.addClass("hidden").removeAttr(attr);
         if (selector === "#uploadEditor") {
+            $(".board").prop("inert", false);
             $("#fFile").val("");
             $("#exhibitPreview").addClass("hidden").attr("src", "");
         } else {
@@ -374,8 +410,9 @@ $(function () {
         $("#fCode").val("");
         $("#fName").val("");
         $("#fDesc").val("");
-        $("#fCategory").val(cat.title);
+        $("#fCategory").text(cat.title);
         $("#exhibitEditor").removeAttr("data-edit-id").removeClass("hidden");
+        $(".board").prop("inert", true);
         $("#fCode").trigger("focus");
     }
 
@@ -387,8 +424,9 @@ $(function () {
         $("#fCode").val(item.code);
         $("#fName").val(item.name);
         $("#fDesc").val(item.description || "");
-        $("#fCategory").val(state.currentCategory ? state.currentCategory.title : "");
+        $("#fCategory").text(state.currentCategory ? state.currentCategory.title : "");
         $("#exhibitEditor").attr("data-edit-id", item.id).removeClass("hidden");
+        $(".board").prop("inert", true);
         $("#fCode").trigger("focus");
     }
 
@@ -396,6 +434,7 @@ $(function () {
         var item = currentExhibit();
         if (!item) return;
         hideEditors();
+        $(".board").prop("inert", true);
         $("#uploadEditor").removeClass("hidden")
             .attr("data-target-id", item.id)
             .attr("data-target-code", item.code);
@@ -421,12 +460,9 @@ $(function () {
 
         request("post", api(isEdit ? "/exhibit/update" : "/exhibit/add"), payload, function (response) {
             onResult(response, function (res) {
-                // 保存期间若已切到别的分类, 只提示不回写界面
-                if (!stillOn("board", cat.id)) {
-                    toast(isEdit ? "展品已更新" : "展品已添加");
-                    return;
-                }
-                toast(isEdit ? "展品已更新" : "展品已添加");
+                // 保存期间若已切到别的分类，只提示不回写界面
+                toast(res.description);
+                if (!stillOn("board", cat.id)) return;
                 // 保存后停在刚保存的那一件
                 var savedId = res.data && res.data.id;
                 loadExhibits(cat, savedId);
@@ -445,12 +481,9 @@ $(function () {
         var keepIndex = state.index;
         var deletingId = item.id;
         request("post", api("/exhibit/delete"), { id: deletingId, categoryId: cat.id }, function (response) {
-            onResult(response, function () {
-                if (!stillOn("board", cat.id)) {
-                    toast("展品已删除");
-                    return;
-                }
-                toast("展品已删除");
+            onResult(response, function (res) {
+                toast(res.description);
+                if (!stillOn("board", cat.id)) return;
                 // 删除后由 loadExhibits 从头加载, 再按原位置收敛到相邻记录
                 loadExhibits(cat, null, function () {
                     if (state.exhibits.length) {
@@ -490,8 +523,8 @@ $(function () {
             success: function (response) {
                 // 回调只在仍停在这个分类、这件展品时才刷新界面
                 if (!stillOn("board", cat.id, targetId)) return;
-                onResult(response, function () {
-                    toast("图片已上传");
+                onResult(response, function (res) {
+                    toast(res.description);
                     // 只关掉这件展品的面板, 不碰别的选择
                     closeUploadIf("#uploadEditor", targetId);
                     loadExhibits(cat, targetId);
@@ -517,19 +550,12 @@ $(function () {
             return;
         }
         $.each(state.categories, function (i, c) {
-            var $tr = $("<tr>").attr("data-id", c.id)
+            var $tr = $($("#categoryTableRow").html()).attr("data-id", c.id)
                 .toggleClass("editing", $("#cId").val() === String(c.id));
-            $tr.append($("<td>").addClass("id-cell").text(c.id));
-            var $img = $("<img>").addClass("category-photo").attr("data-id", c.id).attr("alt", c.title);
-            $tr.append($("<td>").append($("<div>").addClass("thumb").append($img)));
-            $tr.append($("<td>").addClass("code-cell").text(c.code));
-            $tr.append($("<td>").text(c.title));
-
-            var $act = $("<div>").addClass("row-actions");
-            $act.append($("<button>").text("上传").attr("data-act", "icon"));
-            $act.append($("<button>").text("编辑").attr("data-act", "edit"));
-            $act.append($("<button>").text("删除").attr("data-act", "del"));
-            $tr.append($("<td>").append($act));
+            $tr.find("[prop='id']").text(c.id);
+            $tr.find("[prop='code']").text(c.code);
+            $tr.find("[prop='title']").text(c.title);
+            $tr.find("[prop='icon'] img").attr("data-id", c.id).attr("alt", c.title);
             $body.append($tr);
         });
     }
@@ -623,7 +649,8 @@ $(function () {
     /* ---------------- 事件绑定 ---------------- */
 
     $("#enterHall").on("click", function () {
-        if (state.categories.length) openCategory(state.categories[0]);
+        var first = state.categories.find(function (cat) { return cat.firstPhoto; });
+        if (state.categories.length) openCategory(first || state.categories[0]);
         else $("#navManage").trigger("click");
     });
 
@@ -667,14 +694,10 @@ $(function () {
     $("#btnUpload").on("click", openUploadForm);
 
     $("#btnSave").on("click", saveExhibit);
-    $("#btnCancel").on("click", function () {
-        $("#exhibitEditor").addClass("hidden");
-    });
+    $("#btnCancel").on("click", hideEditors);
     $("#btnUploadSave").on("click", uploadExhibitPhoto);
     // 取消上传: 清掉已选文件并收起面板, 原图保持不变
-    $("#btnUploadCancel").on("click", function () {
-        resetUploadEditors();
-    });
+    $("#btnUploadCancel").on("click", hideEditors);
     $("#fFile").on("change", function () {
         previewFile("#fFile", "#exhibitPreview");
     });
@@ -695,6 +718,7 @@ $(function () {
     });
     $("#cFile").on("change", function () {
         previewFile("#cFile", "#categoryPreview");
+        $("#iconFilename").text(this.files.length ? this.files[0].name : "未选择文件");
     });
 
     $("#categoryBody").on("click", "button", function () {
@@ -706,7 +730,10 @@ $(function () {
             // 每次打开都先清空旧文件和预览, 避免沿用上一次选择的图
             hideEditors();
             $("#iconEditor").attr("data-icon-id", id).removeClass("hidden");
-            $("#iconTarget").text("目标分类：" + (findCategory(id) || {}).title);
+            $("#iconTarget").text(id);
+            $("#iconTitle").text(findCategory(id).title);
+            $("#iconFilename").text("未选择文件 · JPG、PNG 或 GIF，最大 5 MB");
+            $("#cFile").trigger("focus");
         }
     });
 

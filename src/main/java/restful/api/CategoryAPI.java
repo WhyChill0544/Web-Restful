@@ -27,7 +27,7 @@ public class CategoryAPI {
     @Path("/list")
     @Consumes("application/json;charset=UTF-8")
     @Produces("application/json;charset=UTF-8")
-    public Result list(Category form) {
+    public Result list() {
         synchronized (DbLock.LOCK) {
             EntityManager em = EM.getEntityManager();
             try {
@@ -71,6 +71,7 @@ public class CategoryAPI {
                 entity.setTitle(title);
                 // 新增不选图时使用随项目发布的默认图标
                 entity.setIcon("builtin:default.svg");
+                entity = em.merge(entity);
                 em.persist(entity);
                 em.getTransaction().commit();
 
@@ -116,7 +117,7 @@ public class CategoryAPI {
                 entity.setCode(code);
                 entity.setTitle(title);
                 // 更新不改图标, 换图走上传接口
-                em.merge(entity);
+                em.persist(em.merge(entity));
                 em.getTransaction().commit();
 
                 return new Result(0, "分类已更新", entity, "");
@@ -151,7 +152,7 @@ public class CategoryAPI {
                     return new Result(5, "请先处理该分类下的展品", null, "");
 
                 removedIcon = entity.getIcon();
-                em.remove(entity);
+                em.remove(em.merge(entity));
                 em.getTransaction().commit();
 
                 result = new Result(0, "分类已删除", null, "");

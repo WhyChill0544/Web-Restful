@@ -26,80 +26,86 @@ IF NOT EXISTS (SELECT 1 FROM dbo.T_Category WHERE code = N'Z')
 GO
 
 /* ---------- 二十一件展品 ---------- */
-DECLARE @b BIGINT = (SELECT id FROM dbo.T_Category WHERE code = N'B');
-DECLARE @j BIGINT = (SELECT id FROM dbo.T_Category WHERE code = N'J');
-DECLARE @o BIGINT = (SELECT id FROM dbo.T_Category WHERE code = N'O');
-DECLARE @p BIGINT = (SELECT id FROM dbo.T_Category WHERE code = N'P');
-
-IF NOT EXISTS (SELECT 1 FROM dbo.T_Exhibit WHERE categoryId = @b AND code = N'B-001')
-    INSERT INTO dbo.T_Exhibit (code, name, categoryId, photo, description)
-    VALUES (N'B-001', N'“妇好”青铜鸮尊', @b, N'exhibits/b-001.jpg',
-            N'这只鸮靠两只脚就能站稳吗？把视线移向背后，垂下的宽尾也接触地面。工匠把第三个支点藏进了鸟的姿态里。');
-
-IF NOT EXISTS (SELECT 1 FROM dbo.T_Exhibit WHERE categoryId = @b AND code = N'B-002')
-    INSERT INTO dbo.T_Exhibit (code, name, categoryId, photo, description)
-    VALUES (N'B-002', N'四羊青铜方尊', @b, N'exhibits/b-002.jpg',
-            N'沿着方尊的四角找一找羊角。羊首向外探出，身体则顺着器壁向下延伸。试着分辨羊身与器腹在哪里相接。');
-
-IF NOT EXISTS (SELECT 1 FROM dbo.T_Exhibit WHERE categoryId = @b AND code = N'B-003')
-    INSERT INTO dbo.T_Exhibit (code, name, categoryId, photo, description)
-    VALUES (N'B-003', N'“后母戊”青铜方鼎', @b, N'exhibits/b-003.jpg',
-            N'先看器腹四角和足端的扉棱，再看以云雷纹为地的饕餮纹。重达832.84千克的器身，靠四只柱足稳稳立住。');
-
-IF NOT EXISTS (SELECT 1 FROM dbo.T_Exhibit WHERE categoryId = @j AND code = N'J-001')
-    INSERT INTO dbo.T_Exhibit (code, name, categoryId, photo, description)
-    VALUES (N'J-001', N'玉凤', @j, N'exhibits/j-001.jpg',
-            N'想象把这只玉凤佩在身上，绳子应该穿过哪里？凤冠顶端和身下都留有小孔，佩系的细节也成了造型的一部分。');
-
-IF NOT EXISTS (SELECT 1 FROM dbo.T_Exhibit WHERE categoryId = @o AND code = N'O-001')
-    INSERT INTO dbo.T_Exhibit (code, name, categoryId, photo, description)
-    VALUES (N'O-001', N'“侑于上甲”刻辞卜甲', @o, N'exhibits/o-001.jpg',
-            N'龟腹甲背面布满钻凿与灼痕，正面刻着占卜的辞句。这一片问的是对商先公上甲的祭祀，字口还清楚可辨。');
-
-IF NOT EXISTS (SELECT 1 FROM dbo.T_Exhibit WHERE categoryId = @p AND code = N'P-001')
-    INSERT INTO dbo.T_Exhibit (code, name, categoryId, photo, description)
-    VALUES (N'P-001', N'白陶刻几何纹瓿', @p, N'exhibits/p-001.jpg',
-            N'先看器腹上醒目的几何纹，再靠近一些。细小的回纹填在其间，大小两层纹路让白色的器身也显得丰富。');
-
-IF NOT EXISTS (SELECT 1 FROM dbo.T_Exhibit WHERE categoryId = @p AND code = N'P-002')
-    INSERT INTO dbo.T_Exhibit (code, name, categoryId, photo, description)
-    VALUES (N'P-002', N'白陶刻饕餮纹双系壶', @p, N'exhibits/p-002.jpg',
-            N'壶肩左右各有一处可以穿系的圆孔。把目光向下移，能在圈足上找到与它们呼应的孔。');
-GO
-
-/* 只补齐本次新增的展品，保留已有同编号记录和上传图片。 */
-INSERT INTO dbo.T_Exhibit (code, name, categoryId, photo, description)
-SELECT v.code, v.name, c.id, v.photo, v.description
-FROM (VALUES
+DECLARE @items TABLE (
+    categoryCode NVARCHAR(20), code NVARCHAR(20), name NVARCHAR(80),
+    photo NVARCHAR(255), description NVARCHAR(MAX), original NVARCHAR(MAX)
+);
+INSERT INTO @items (categoryCode, code, name, photo, description, original) VALUES
+    (N'B', N'B-001', N'“妇好”青铜鸮尊', N'exhibits/b-001.jpg',
+     N'<p>1976年，河南安阳殷墟妇好墓出土了一对鸮尊。鸮就是猫头鹰，尊是盛酒的礼器。工匠把器盖藏在鸮首后方，把提手安在背上，正面看去，仍是一只昂首收翅的猛禽。</p><p>顺着鼓起的胸脯向下看，两爪牢牢抓地，背后还有一条宽尾垂到地面。<strong>双足与宽尾构成三个支点</strong>，恰好能托稳盛酒的器腹。器内铸有“妇好”二字。</p>',
+     N'这只鸮靠两只脚就能站稳吗？把视线移向背后，垂下的宽尾也接触地面。工匠把第三个支点藏进了鸟的姿态里。'),
+    (N'B', N'B-002', N'四羊青铜方尊', N'exhibits/b-002.jpg',
+     N'<p>1938年，这件商代晚期的方尊在湖南宁乡出土。方口向外舒展，颈部向下收窄，到了肩部，四只卷角羊从四角探出头来。若从正面看，每一面都能同时看到两只羊的侧脸。</p><p>羊的身体去了哪里？沿羊颈向下追踪，羊胸紧贴器腹，两条前腿一直延伸到圈足。<strong>四道转角恰好是四只羊的中轴</strong>，方正的器身也就有了动物的肩背和四肢。</p>',
+     N'沿着方尊的四角找一找羊角。羊首向外探出，身体则顺着器壁向下延伸。试着分辨羊身与器腹在哪里相接。'),
+    (N'B', N'B-003', N'“后母戊”青铜方鼎', N'exhibits/b-003.jpg',
+     N'<p>这件出自河南安阳的商代方鼎重达<strong>832.84千克</strong>。宽阔的长方形器腹下立着四根柱足，口沿上竖起双耳。鼎腹内壁铸有“后母戊”三字，今天的器名便取自这段铭文。</p><p>器腹中央留出大片光洁的铜面，纹饰集中在四周。先找突起的竖棱，再看两侧对称的眼睛，便能从细密的云雷纹中辨出兽面。走近看，庞大的器身上也有极细的线条。</p>',
+     N'先看器腹四角和足端的扉棱，再看以云雷纹为地的饕餮纹。重达832.84千克的器身，靠四只柱足稳稳立住。'),
     (N'B', N'B-004', N'三足青铜鼎', N'exhibits/b-004.jpg',
+     N'<p>这件圆鼎通高仅14.3厘米。两只耳朵从口沿向上竖起，圆腹下伸出三足。把它与上一件方鼎对照，方鼎的足分据四角，圆鼎却用三个落点围住器腹的中心。</p><p>最值得细看的是腹部的<strong>蚕纹和蝉纹</strong>。两种昆虫分层排列，沿着弧形器壁绕行一周。顺着其中一层看过去，同一个小小的形象反复出现，恰好勾勒出鼎腹的圆度。</p>',
      N'两只立耳高出鼎口，三足托起圆腹。对照前一件方鼎，圆与方的变化也改变了足的排列。'),
+    (N'J', N'J-001', N'玉凤', N'exhibits/j-001.jpg',
+     N'<p>这只玉凤把头转向身后，冠缘起伏如齿，尖喙和圆眼只占很小一块地方。视线从凸起的胸部滑向长尾，几乎可以画出一道完整的弧。末端分开的两支尾翎，让弯曲的身姿显得轻巧。</p><p>短翅上的羽毛尤其耐看。工匠磨低纹样周围的玉面，留下<strong>四道微微凸起的羽纹</strong>。再找找背部的小孔，穿绳的位置顺着外形安排，悬佩时仍看得出回首的姿态。</p>',
+     N'想象把这只玉凤佩在身上，绳子应该穿过哪里？凤冠顶端和身下都留有小孔，佩系的细节也成了造型的一部分。'),
     (N'J', N'J-002', N'飞鸟形玉佩', N'exhibits/j-002.jpg',
+     N'<p>馆藏记录给出的尺寸只有2.1厘米，放大的照片让许多细节清晰起来。鸟首正对观者，两枚圆眼占去了脸部的大半。头顶一点突起，两侧的轮廓先向外展开，到了下缘又折向尾部。</p><p>试着只看轮廓，再把目光移到最下端。工匠用<strong>几道平行的短刻线</strong>分出尾羽，双翼则保留了宽阔的玉面。小小一片玉上，疏密不同的线条区分了头、翅和尾。</p>',
      N'沿着鸟首、双翼和尾羽的外缘慢慢看。玉料只有薄薄一片，工匠用起伏的轮廓留住了飞鸟的姿态。'),
     (N'J', N'J-003', N'玉琮', N'exhibits/j-003.jpg',
+     N'<p>琮是一类中间贯通的玉质礼器。这件玉琮长20.6厘米，从端面看，圆孔被四条方直的外边围住。外壁的棱线一路向下，与孔内连续的弧面形成对照。</p><p>更能说明制作过程的细节藏在孔道里。工匠从玉料的两端分别向内钻进，两段孔道在中部接合，留下<strong>一道不规则的凸脊</strong>。这条接痕让人看见了钻孔时工具前进的方向。</p>',
      N'从器口向下看，内孔是圆的，外壁却折出四个角。琮的方与圆，在同一块玉料中相遇。'),
     (N'J', N'J-004', N'兽面纹玉圭', N'exhibits/j-004.jpg',
+     N'<p>这件玉圭长18.6厘米，宽仅1.8厘米。靠近上端的小孔下方，几组刻纹依次叠放。辨认兽面时，可以先找中间的鼻梁，再向两侧找斜挑的眼角，最后看下方短小的口部。</p><p>沿着长边继续向下，兽面之间出现一段<strong>密集的平行直线</strong>。它们把上下两组纹饰隔开。工匠在不到两厘米宽的玉面上，靠线条方向的变化就分出了不同层次。</p>',
      N'这件玉圭身形狭长。仔细辨认玉面上细浅的刻线，左右相对的眼睛把兽面从纹饰里显露出来。'),
+    (N'O', N'O-001', N'“侑于上甲”刻辞卜甲', N'exhibits/o-001.jpg',
+     N'<p>商王武丁时期，卜人用这片龟腹甲询问祭祀之事。刻辞中的<strong>“上甲”是商人祭祀的一位先公</strong>。有了这个名字，今天的人还能知道，这次占问具体指向哪一位祖先。</p><p>甲面上有两类容易混淆的痕迹。背面经过钻凿和烧灼，受热后甲面出现裂纹，供人判断吉凶。正面一行行细小的文字则由人刻下，把当时所问的事情留在了甲上。</p>',
+     N'龟腹甲背面布满钻凿与灼痕，正面刻着占卜的辞句。这一片问的是对商先公上甲的祭祀，字口还清楚可辨。'),
     (N'O', N'O-002', N'虹刻辞牛骨', N'exhibits/o-002.jpg',
+     N'<p>这片出自安阳殷墟的牛肩胛骨长32.2厘米，宽19.8厘米。正反两面共刻了九条卜辞，字口填有朱色。卜人关心的是接下来的一旬，也就是十天之内，会不会有灾祸。</p><p>其中一条记下了庚戌日的天空。<strong>“有出虹自北，饮于河”</strong>，一道虹从北方出现，另一端仿佛探进河里饮水。一个“饮”字，让人也能想见当时站在河边仰望的情景。</p>',
      N'这块牛肩胛骨正反两面共刻有九条卜辞，其中一条记下了庚戌日出现的虹。刻痕中的朱色让细小的文字更容易辨认。'),
     (N'O', N'O-003', N'大型牛骨刻辞', N'exhibits/o-003.jpg',
+     N'<p>这块牛骨的两面记录着两种截然不同的消息。正面说到夜里突然刮起的大风，翻到背面，话题转向了从北方传来的军情。天气和战事，就这样留在了同一块骨头上。</p><p>靠近字迹看，部分凹下去的笔画里还能分辨出颜色。<strong>在刻好的字口内填朱</strong>，细小的文字便从浅色骨面上显现出来。读这些记录时，刻痕的走向和字与字之间的间隔同样重要。</p>',
      N'牛骨上的刻痕曾经填入朱色。正面记下一夜骤起的大风，背面还有来自北方的军情。'),
+    (N'P', N'P-001', N'白陶刻几何纹瓿', N'exhibits/p-001.jpg',
+     N'<p>瓿读作“部”。它的口沿微微外翻，颈部很短，腹部向外鼓起，再收束到下方的圈足。商代陶工在浅色的陶胎上刻出花纹，光从侧面照来，凹下的线槽自然显出深浅。</p><p>先看腹部宽大的折线，再看折线之间。<strong>粗纹勾轮廓，细回纹填空隙</strong>，同一组转折反复出现。到了肩部，纹样又收束成横向的窄带，正好衬出腹部最饱满的地方。</p>',
+     N'先看器腹上醒目的几何纹，再靠近一些。细小的回纹填在其间，大小两层纹路让白色的器身也显得丰富。'),
+    (N'P', N'P-002', N'白陶刻饕餮纹双系壶', N'exhibits/p-002.jpg',
+     N'<p>这件商代白陶壶高22厘米，口径和足径同为9.2厘米。壶口稍稍收拢，往下逐渐放宽，最饱满的一段落在下腹。肩部左右各有一个可供穿绳的“系”，壶名里的“双系”就指它们。</p><p>在圈足上还能找到<strong>与肩部两系上下对应的圆孔</strong>。再沿壶身观察，密集的刻线组成左右对称的饕餮纹。这件壶曾经破碎，今天所见的完整轮廓经过了修复。</p>',
+     N'壶肩左右各有一处可以穿系的圆孔。把目光向下移，能在圈足上找到与它们呼应的孔。'),
     (N'P', N'P-003', N'白陶刻纹豆', N'exhibits/p-003.jpg',
+     N'<p>这里的“豆”是盛食物的器皿。上部是敞开的浅盘，下部由一段向外张开的高足承托。盘面被抬离桌面，原本容易被忽略的足部也留出了装饰的空间。</p><p>沿器壁从上往下看，<strong>云雷纹、钱纹和回纹</strong>各自排成一圈。细小的转折与成组的圆形交替出现。陶工顺着器身不同部位的宽窄安排纹带，远看分层，近看又能辨出刻刀的走向。</p>',
      N'浅盘下接喇叭形高足。沿器腹向下看，云雷纹、钱纹和回纹一层层变换，像给陶器系上了几条纹带。'),
     (N'W', N'W-001', N'嵌绿松石青铜戈', N'exhibits/w-001.jpg',
+     N'<p>这件长40.3厘米的戈，原来还需要配上一根长柄。把它想象成一件横装在木柄上的兵器，向外伸出、逐渐收尖的部分叫“援”，另一端则与装柄有关。</p><p>装饰集中在靠近柄的一侧。<strong>绿松石镶嵌在青铜上</strong>，细碎的色块顺着器面排列。与光素而修长的戈援相比，这段密集的装饰恰好标出了长柄与金属相接的位置。</p>',
      N'横向伸出的戈援逐渐收成尖锋。把目光移向装柄的一端，细小的绿松石嵌在青铜上，色泽与铜身相映。'),
     (N'W', N'W-002', N'鸮首青铜斧', N'exhibits/w-002.jpg',
+     N'<p>先遮住下方的刃部，单看顶部，便能认出一只鸮。两只耳朵竖起，一双大眼朝向正前方。鸮首下方留有装柄的銎，木柄穿入之后，鸟首便高出斧刃。</p><p>青铜鸮尊让整只鸟化为酒器，这件斧却只取了<strong>鸮最醒目的眼睛和双耳</strong>，把形象压缩在刃上很小的空间里。它究竟用于实战，还是在仪式中持用，目前仍难确定。</p>',
      N'刃口上方藏着一张鸮的脸。先找圆睁的双眼，再看头顶竖起的双耳，试着和鸮尊的造型作个比较。'),
     (N'W', N'W-003', N'饕餮纹玉戈', N'exhibits/w-003.jpg',
+     N'<p>这件礼仪用玉戈借用了青铜兵器的轮廓。长刃微弯，两边对称地收向尖端。把视线从尖端慢慢移向另一端，会发现刃根处刻着兽面，长刃仿佛正从<strong>饕餮张开的口中</strong>伸出来。</p><p>玉料坚硬，古代玉工会借助石英砂一类的磨料反复琢磨。大面积平滑的刃面与兽面处细密的刻线相邻，一件器物上可以同时看到磨平和刻纹两种效果。</p>',
      N'玉戈借用了兵器的外形，却以玉料磨成，作礼仪之用。把视线从光洁的长刃移向另一端，可以看到细密的兽面纹。'),
     (N'Z', N'Z-001', N'青铜方卣', N'exhibits/z-001.jpg',
+     N'<p>卣是盛酒器，多见圆形或椭圆形的器身。这件商代晚期的卣却有方折的肩和清楚的转角，盖沿顺着器口合拢。上方弧形的提梁跨过器盖，把两边连在一起。</p><p>腹部最醒目的纹饰是<strong>高冠长尾的鸟</strong>。先沿凸起的轮廓寻找鸟喙与冠羽，再看它们之间的空隙，细小的雷纹几乎铺满了底面。远看鸟形突出，近看才发现背景里一圈圈的回旋。</p>',
      N'卣是盛酒的器具。器盖与器身上下相合，方折的轮廓与弯曲的提梁相互映衬。'),
     (N'Z', N'Z-002', N'青铜爵', N'exhibits/z-002.jpg',
+     N'<p>这件青铜爵属于商代二里岗时期。口沿一端向外拉成长长的“流”，方便倾注，另一端翘起如鸟尾。腹侧有供手握持的鋬，下面三足分立，器身与地面之间留出很大的空间。</p><p>纹饰只占腹部一条窄带。与鋬相对的一面，卷曲的线条中露出<strong>左右对称的两只眼睛</strong>。转到有鋬的一面，相近的纹样分列两旁，恰好让出了握持的位置。</p>',
      N'爵的器口一端伸出长流，另一端翘起短尾。器身中段只有一圈窄窄的纹带，双眼就藏在卷曲的线条之间。'),
     (N'Z', N'Z-003', N'青铜斝', N'exhibits/z-003.jpg',
+     N'<p>斝读作“甲”。这件商代晚期的青铜斝高50.8厘米，口沿上竖起两柱，腹下三足向外张开。它和爵都有三足，但斝的口沿宽而平，没有爵那样向外伸出的长流。</p><p>三足把器腹高高架起，下面的空间可以容火，因此有<strong>温酒</strong>的可能。商人祭祀祖先时会奉上酒食，再看腹部正对观者的兽面，便能想象这件大型礼器在仪式中的样子。</p>',
      N'把这件酒器与爵并排想象。斝也有三足和双柱，口沿却不向一侧伸出长流，显得宽阔而平整。'),
     (N'Z', N'Z-004', N'青铜觚', N'exhibits/z-004.jpg',
-     N'觚的上端像花朵一样张开，中段收紧，到了圈足又向外舒展。沿着外缘看，两道弧线勾出了修长的器身。')
-) AS v(categoryCode, code, name, photo, description)
+     N'<p>这件商代晚期的青铜觚高26.9厘米，口径14.5厘米。顺着一侧的外缘往下看，喇叭状的口部先向内收拢，经过短短的中腹，又在接近底部时向外展开。</p><p>觚的上下两端乍看相似，仔细比较便能发现，<strong>上段修长，下段短而稳</strong>。宽口向上舒展，圈足向下托住器身。和同组用三条足支撑的爵、斝相比，觚的底部围成了一整圈。</p>',
+     N'觚的上端像花朵一样张开，中段收紧，到了圈足又向外舒展。沿着外缘看，两道弧线勾出了修长的器身。');
+
+/* 只升级未修改的初版展签，保留手工编辑及上传的图片。 */
+UPDATE e SET description = v.description
+FROM dbo.T_Exhibit e
+JOIN dbo.T_Category c ON c.id = e.categoryId
+JOIN @items v ON c.code = v.categoryCode AND e.code = v.code
+WHERE e.name = v.name AND e.photo = v.photo
+  AND CONVERT(VARBINARY(MAX), e.description) = CONVERT(VARBINARY(MAX), v.original);
+
+INSERT INTO dbo.T_Exhibit (code, name, categoryId, photo, description)
+SELECT v.code, v.name, c.id, v.photo, v.description
+FROM @items v
 JOIN dbo.T_Category c ON c.code = v.categoryCode
 WHERE NOT EXISTS (
     SELECT 1 FROM dbo.T_Exhibit e WHERE e.categoryId = c.id AND e.code = v.code

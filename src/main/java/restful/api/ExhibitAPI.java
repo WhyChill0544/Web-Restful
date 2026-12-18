@@ -86,6 +86,7 @@ public class ExhibitAPI {
                 entity.setCategoryId(form.getCategoryId());
                 entity.setDescription(form.getDescription());
                 entity.setPhoto(null);
+                entity = em.merge(entity);
                 em.persist(entity);
                 em.getTransaction().commit();
 
@@ -141,7 +142,7 @@ public class ExhibitAPI {
                 entity.setCode(code);
                 entity.setName(name);
                 entity.setDescription(form.getDescription());
-                em.merge(entity);
+                em.persist(em.merge(entity));
                 em.getTransaction().commit();
 
                 return new Result(0, "展品已更新", entity, "");
@@ -178,7 +179,7 @@ public class ExhibitAPI {
                     return new Result(5, "展品不属于当前分类，请刷新后重试", null, "");
 
                 removedPhoto = entity.getPhoto();
-                em.remove(entity);
+                em.remove(em.merge(entity));
                 em.getTransaction().commit();
 
                 result = new Result(0, "展品已删除", null, "");

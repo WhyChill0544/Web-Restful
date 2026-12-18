@@ -178,9 +178,13 @@ button {
 }
 .nav-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .nav-text { overflow-wrap: anywhere; }
+.category-photo[src$="/default.svg"] { border-radius: 50%; scale: .82; }
 .nav-item:hover { background: #b79b5b35; }
 .nav-item.active { background: #19463e; color: #ffdfa0; box-shadow: inset 5px 0 #daa754; }
 #navManage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     height: clamp(58px,10vh,84px);
     justify-content: center;
     color: #fff1ca;
@@ -327,45 +331,88 @@ button {
 
 /* ============================ 展板 ============================ */
 
-.board-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 16px;
-    /* 页头与按钮不参与压缩, 被压缩的只应是展品区域 */
-    flex: 0 0 auto;
-}
-
-.board-title {
-    font-family: var(--font-song);
-    font-size: 28px;
-    letter-spacing: 0.16em;
-    color: var(--ivory);
-    margin: 0;
-}
-
-.board-meta {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: #efd098;
-    letter-spacing: 0.12em;
-}
-
-/* 左图右签: 主图约占六成展示宽度, 其余给展签 */
+#viewBoard { position: relative; padding: 3vh 3vw; }
 .board {
     display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+    grid-template-columns: clamp(42px, 4vw, 68px) minmax(0, 1fr) clamp(42px, 4vw, 68px);
     grid-template-rows: minmax(0, 1fr);
-    gap: 30px;
-    align-items: stretch;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
+    flex: 1;
+    min-height: 420px;
+    width: min(100%, 1340px);
+    align-self: center;
+    background: linear-gradient(135deg, #22534899, #0b302bcc);
+    border: 1px solid #c6a66388;
+    border-radius: 7px;
+    box-shadow: 0 10px 30px #001c1859, inset 0 0 0 5px #0e302952;
+    font-family: var(--font-song);
 }
-
+.board-page {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto minmax(110px, 29%) auto;
+    padding: 2vh 3vw 1.5vh;
+    min-width: 0;
+}
+.board-stage { position: relative; min-height: 0; }
+.label-fields {
+    z-index: 1;
+    position: absolute;
+    top: 10%;
+    left: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    width: 25%;
+    column-gap: 16px;
+    font-size: clamp(15px, 1.16vw, 18px);
+    line-height: 1.5;
+    max-height: 88%;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c6a66388 transparent;
+}
+.label-fields > * { padding-block: .55em; border-bottom: 1px solid var(--line); }
+.label-fields dt { color: #e0c18b; text-align: justify; text-align-last: justify; }
+.label-fields dd { margin: 0; color: #fff1d4; overflow-wrap: anywhere; font-weight: bold; }
+.label-fields dd:not(:last-child), #boardCounter { font-family: var(--font-mono); }
+.board-actions {
+    position: absolute;
+    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    gap: clamp(8px, 2vh, 20px);
+}
+.board-actions button {
+    width: clamp(38px, 6.2vh, 55px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid #d8b572;
+    box-shadow: inset 0 0 0 4px #123c35, inset 0 0 0 5px #d8b57288, 0 3px 6px #001e1c66;
+    background: #225346;
+    color: #ffe5b2;
+    font: bold clamp(17px, 2.6vh, 23px) var(--font-song);
+}
+.board-actions #btnAdd { background: #963925; }
+.page-turn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    writing-mode: vertical-rl;
+    gap: 28px;
+    color: #ffdf9f;
+    font: bold clamp(18px, 1.7vw, 26px) var(--font-song);
+    letter-spacing: .4em;
+    background: url("../images/fret.svg") center, linear-gradient(#10372f,#245648,#10372f);
+    border: 1px solid #cba96799;
+    border-radius: 6px;
+}
+.page-turn::before, .page-turn::after {
+    content: "";
+    height: min(10vh, 95px);
+    border-left: 1px solid #dfc08088;
+}
+.board button:not(:disabled):hover { background-color: #a3432d; filter: brightness(1.28); }
+.board button:disabled { opacity: .45; cursor: default; }
 .board-figure {
     position: relative;
     display: grid;
@@ -373,7 +420,9 @@ button {
     grid-template-columns: minmax(0,1fr);
     place-items: center;
     min-height: 0;
-    padding: 12px;
+    height: 100%;
+    margin-inline: 22%;
+    padding: 2px 0;
     background: url("../images/clouds.svg") center / 100% 100% no-repeat,
                 radial-gradient(ellipse, #c5be824f, transparent 68%);
     filter: drop-shadow(0 14px 12px #031614a6);
@@ -396,9 +445,7 @@ button {
     outline-offset: 8px;
 }
 
-.board-figure.is-empty {
-    background: var(--wall-lift);
-}
+.board-figure.is-empty { filter: none; }
 
 /* 器物脚下的光斑, 把视线收拢到展品本身 */
 .board-figure::after {
@@ -462,111 +509,45 @@ button {
     letter-spacing: 0.12em;
 }
 
-.board-figure.is-empty .empty-action { display: block; }
+.board-figure.is-empty .empty-action, .board-figure.no-photo .empty-action { display: block; }
 
-/* 展签: 图与签同高对齐, 签内信息自上而下层级分明 */
-.label {
-    --ivory: #183930;
-    --ivory-dim: #37463a;
-    --gold: #943e2c;
-    --gold-soft: #795426;
-    --line-faint: #8a6a3a66;
-    color: var(--ivory);
-    padding: clamp(16px,3vh,34px) 1.8vw;
-    background: url("../images/grain.svg"), linear-gradient(120deg,#fbf4de,#e9dabc);
-    outline: 1px solid #aa834d99;
-    outline-offset: -7px;
-    border-top: 4px solid #a73d28;
-    overflow-y: auto;
+#exhibitName {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2vw;
+    margin: 1.4vh 0;
+    color: #ffe6ab;
+    font-size: clamp(24px, 2.1vw, 34px);
+    text-align: center;
+    letter-spacing: .09em;
+    overflow-wrap: anywhere;
 }
-.label-stamp {
-    float: right;
-    font: bold 15px var(--font-mono);
-    color: #fff2cb;
-    background: #963727;
-    padding: 5px 9px;
-    margin: 2px 0 6px 6px;
+#exhibitName::before, #exhibitName::after {
+    content: "";
+    width: 16%;
+    height: 22px;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 142 22' stroke='%23dec082' stroke-width='1.3' fill='none'><path d='M1 11H102L112 1H128V7H117V11H124V21H102L96 15H60M124 11L134 3L141 11L134 19ZM102 11L108 17H120M111 11H115M70 7H92L98 1H105'/></svg>") right center / contain no-repeat;
 }
-
-.label-name {
-    text-wrap: balance;
-    font-family: var(--font-song);
-    font-size: clamp(22px,2.1vw,29px);
-    line-height: 1.36;
-    letter-spacing: 0.06em;
-    margin: 0 0 12px;
-    word-break: break-word;
-    flex: 0 0 auto;
-}
-
-/* 编号打头, 等宽字体, 这是说明牌的语气 */
-.label-fields { margin: 0 0 16px; flex: 0 0 auto; }
-
-.label-row {
-    display: grid;
-    grid-template-columns: 82px minmax(0, 1fr);
-    gap: 14px;
-    padding: 7px 0;
-    border-bottom: 1px dotted var(--line-faint);
-}
-
-.label-key {
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    color: var(--gold-soft);
-    padding-top: 3px;
-}
-
-.label-val {
-    font-size: 15px;
-    color: var(--ivory);
-    word-break: break-word;
-}
-
-.label-val.mono {
-    font-family: var(--font-mono);
-    letter-spacing: 0.14em;
-    color: var(--gold);
-}
-
-/* 长介绍随整张展签滚动 */
-.label-desc {
-    font-family: var(--font-song);
-    font-size: 15px;
-    line-height: 2.1;
-    color: var(--ivory-dim);
-    padding-right: 4px;
-    white-space: pre-wrap;
-    word-break: break-word;
-    flex: 1 1 auto;
+#exhibitName::after { transform: rotate(180deg); }
+#exhibitDesc {
     min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cba76a77 transparent;
+    color: #fff4dc;
+    font: clamp(16px, 1.24vw, 20px)/1.8 var(--font-song);
+    text-align: justify;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    padding: 0 1.2vw;
 }
-
-
-
-/* ---------- 展板底部操作 ---------- */
-
-/* 翻看按钮固定靠左, 管理按钮固定靠右,
-   展品名长短变化时按钮不会左右跳动 */
-.board-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line-faint);
-    flex: 0 0 auto;
-}
-
-.turn {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-/* 翻看按钮用等宽字距和固定最小宽度, 位置更稳 */
-.turn .btn { min-width: 108px; text-align: center; }
+#exhibitDesc p { margin: 0; text-indent: 2em; }
+#exhibitDesc p + p { margin-top: .35em; }
+#exhibitDesc strong, #exhibitDesc b { color: #ffda88; }
+#exhibitDesc mark { color: #ffebbf; background: #933924; padding: 1px 4px; }
+#exhibitDesc a { color: #a6e5d4; text-underline-offset: 4px; }
+#boardCounter { color: var(--gold); text-align: center; margin-top: 1vh; letter-spacing: .1em; }
 
 .btn {
     background: transparent;
@@ -587,7 +568,7 @@ button {
 }
 
 .btn:hover:not(:disabled) {
-    background: rgba(214, 182, 117, 0.10);
+    filter: brightness(1.22);
     border-color: var(--gold-soft);
 }
 
@@ -596,18 +577,12 @@ button {
     cursor: not-allowed;
 }
 
-.btn-ghost { border-color: var(--line-faint); color: var(--ivory-dim); }
+.btn-ghost { border-color: #bca47199; color: var(--ivory); background: #12382f; }
 
 .btn-primary {
     border-color: var(--gold-soft);
-    color: var(--gold);
-}
-
-.btn-danger { border-color: rgba(163, 59, 46, 0.6); color: #ffb39f; }
-
-.btn-danger:hover:not(:disabled) {
-    background: rgba(163, 59, 46, 0.16);
-    border-color: var(--cinnabar);
+    color: #ffe8bd;
+    background: linear-gradient(#ae4733, #8c2c20);
 }
 
 /* ============================ 分类管理 ============================ */
@@ -630,11 +605,52 @@ button {
     gap: 16px;
     width: min(97%, 1160px);
     margin: 0 auto clamp(10px,2vh,20px);
+    flex-shrink: 0;
     padding: 13px 24px;
     background: url("../images/fret.svg") center, linear-gradient(105deg,#184738,#276251,#143e35);
     outline: 1px solid #edcf8852;
     outline-offset: -5px;
 }
+#iconEditor:not(.hidden) + .mgr-tools { display: none; }
+#iconEditor {
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    color: #ffebc4;
+    align-items: center;
+}
+#iconTarget {
+    display: inline-block;
+    min-width: 64px;
+    margin-left: 8px;
+    padding: 0 8px;
+    line-height: 34px;
+    border-radius: 3px;
+    color: #18382e;
+    background: #ecdfc4;
+    text-align: center;
+}
+#iconTitle {
+    display: inline-block;
+    margin-left: 12px;
+    max-width: 10em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+#iconEditor .file-choice {
+    position: relative;
+    padding: 0 20px;
+    height: 34px;
+    border: 1px solid #c6a361;
+    border-radius: 3px;
+    background: #164337;
+    overflow: hidden;
+}
+#iconEditor .file-choice:focus-within { outline: 2px solid #edbe69; }
+#iconEditor input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#iconFilename { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#categoryPreview { width: 34px; height: 34px; object-fit: contain; }
+#iconEditor .mgr-buttons { grid-column: -2; }
 .mgr-tools label {
     display: flex;
     align-items: center;
@@ -671,7 +687,7 @@ button {
     letter-spacing: .08em;
     box-shadow: inset 0 0 0 2px #ffe6ae17, 0 2px 4px #1c1a1126;
 }
-#btnAddCategory, .row-actions [data-act="del"] {
+#btnAddCategory, #btnIconSave, .row-actions [data-act="del"] {
     background: linear-gradient(#ad4834,#8f3124);
 }
 .mgr-buttons button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
@@ -796,24 +812,28 @@ button {
 /* 编辑面板做成浮动层: 表单内容再多也不会挤压展品区域,
    「保存 / 上传」按钮永远在面板内可见, 不需要靠滚动去找 */
 .editor {
-    position: fixed;
-    right: 36px;
-    bottom: 62px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     z-index: 40;
     width: min(480px, calc(100vw - 300px));
     padding: 20px 22px;
     border: 1px solid var(--gold-soft);
-    background: #142B28;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    background: url("../images/grain.svg"), linear-gradient(120deg, #205044, #10382f);
+    border-radius: 6px;
+    outline: 1px solid #deb66d66;
+    outline-offset: -6px;
+    box-shadow: 0 24px 60px #00161299, 0 0 0 100vmax #021e1ac9;
     max-height: calc(100vh - 150px);
     overflow-y: auto;
 }
 
 .editor-title {
     font-family: var(--font-song);
-    font-size: 18px;
+    font-size: 22px;
     letter-spacing: 0.14em;
-    color: var(--gold);
+    color: #ffdf9f;
     margin: 0 0 16px;
 }
 
@@ -821,9 +841,9 @@ button {
 
 .field label {
     display: block;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    color: var(--gold-soft);
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    color: #efd098;
     margin-bottom: 7px;
 }
 
@@ -846,14 +866,40 @@ button {
     border-color: var(--jade);
 }
 
-.field input[readonly] {
-    color: var(--ivory-dim);
-    background: rgba(10, 25, 23, 0.5);
+#exhibitEditor {
+    width: min(84%, 1070px);
+    max-height: 94%;
+    display: grid;
+    grid-template-columns: minmax(110px, .7fr) minmax(160px, 1.45fr) minmax(90px, .7fr) auto;
+    align-items: end;
+    gap: 16px;
+    padding: 24px 28px;
 }
+#exhibitEditorTitle, .description-field { grid-column: 1 / -1; margin: 0; }
+#exhibitEditor .field { margin: 0; }
+#exhibitEditor .editor-actions { grid-column: 4; grid-row: 2; margin: 0; }
+#exhibitEditor input, #fDesc {
+    background: #fff8e9;
+    color: #132e27;
+    font-size: 16px;
+}
+#exhibitEditor input { height: 40px; }
+#exhibitEditor .field > span:first-child, #exhibitEditor label { color: #f1d397; font-size: 15px; }
+#fCategory {
+    display: block;
+    margin-top: 7px;
+    font: bold 17px/40px var(--font-song);
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.description-field label { display: inline-block; margin-right: 1em; }
+#fDesc { height: clamp(150px, 30vh, 360px); line-height: 1.75; resize: vertical; margin-top: 6px; }
 
-.field textarea { min-height: 118px; resize: vertical; line-height: 1.9; }
-
-.field-hint { font-size: 12px; color: var(--ivory-dim); margin-top: 6px; }
+.field-hint { font-size: 13px; color: #ecdebf; margin-top: 6px; }
+#uploadTarget { margin-bottom: 14px; }
 
 /* 上传前预览 */
 .preview {
@@ -896,21 +942,10 @@ button {
 
 /* ============================ 响应式 ============================ */
 
-/*
-   桌面与 1100px 左右的窄桌面仍保持左图右签的双列:
-   单列会让图片压住展签, 六项信息看不全.
-   只有真正狭窄(平板竖屏及以下)才改为上下排布, 并允许页面滚动.
-*/
-@media (max-width: 1240px) {
-    .board { grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 24px; }
-    .label-name { font-size: 25px; }
-    .label-row { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
-}
-
 @media (max-width: 960px), (max-height: 520px) {
     html, body { height: auto; overflow: auto; }
     .topbar { padding: 10px 16px; }
-    .stage, .screen, #viewBoard, #viewManage, .board { display: block; }
+    .stage, .screen, #viewBoard, #viewManage { display: block; }
     .nav, #navCategories { display: flex; height: auto; min-height: 0; }
     .nav { overflow-x: auto; border: none; }
     .nav-item, #navManage { flex: none; height: 62px; padding: 0 15px; gap: 8px; font-size: 15px; }
@@ -919,17 +954,11 @@ button {
     .cover-title { font-size: 10.2vw; }
     .cover-figure::before, .cover-figure::after { width: min(78%, 310px); }
     .cover-sub { letter-spacing: .09em; }
-    .board-figure { height: 56vh; min-height: 250px; overflow: hidden; }
-    .label { padding: 24px; }
+    .board { height: max(500px, calc(100vh - 200px)); }
     .cover-foot { flex-wrap: wrap; font-size: 11px; }
-    .board-actions {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-    }
-    .turn { justify-content: space-between; }
     /* 表单在窄屏改为贴底的普通面板, 不再浮动挡住内容 */
     .editor {
+        transform: none;
         position: static;
         width: auto;
         max-height: none;
