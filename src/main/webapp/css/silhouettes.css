@@ -1,0 +1,67 @@
+/* 馆藏照片原文件不动。只为对应的展品图描出轮廓，上传的照片不套用这些遮罩。 */
+img[src$="/exhibits/b-001.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 422 818'><path fill-rule='evenodd' d='M25 770 Q27 730 53 702 Q54 673 42 637 Q19 568 33 544 Q-1 487 67 377 L79 349 79 318 Q2 300 35 193 L61 155 91 183 Q92 168 126 154 L112 90 Q94 90 108 120 L87 127 Q52 105 70 40 Q89 0 149 32 Q169 40 181 127 L199 126 Q218 9 259 21 Q353 13 343 76 Q342 112 305 130 L294 128 Q304 93 283 102 L276 141 326 135 339 142 338 153 320 153 347 230 333 240 340 250 328 266 339 282 Q369 277 353 315 Q377 378 337 434 Q400 567 377 601 Q395 688 403 761 Q397 787 367 739 L333 744 234 727 234 627 Q207 716 218 732 L218 792 Q199 806 136 798 Q128 769 149 716 Q156 686 133 622 Q115 662 124 730 L115 776 Q24 788 25 770Z M314 308 Q341 348 319 406 L303 335Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/b-002.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 861'><path fill-rule='evenodd' d='M16 44H44V32L414 16 825 45V60L851 65 847 82 Q680 73 651 132 Q607 188 611 329 L594 329V344L630 353 640 370 668 332 Q675 282 714 311 L738 347 750 334 757 347 768 354 767 367 Q854 414 818 439 L790 446 735 437 718 457 698 449 663 550 659 574 644 566 648 554 600 585 627 580 664 768 606 787 445 836 239 760 260 586 284 586 231 555 215 573 224 556 207 530 187 449 167 457 153 440 103 456 72 443 Q52 422 114 379 L104 350 111 347 125 367 131 359 114 323 121 318 143 352 153 342 Q175 282 215 306 L216 329 247 370 261 355 285 350 285 336 268 335 Q257 117 176 94 Q137 79 18 64Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/b-003.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 627 655'><path fill-rule='evenodd' d='M17 147H53L48 30Q83 6 120 24L133 147 466 138 471 39Q480 7 551 25L558 35 554 143 609 146 607 171 585 181 598 191 586 399 571 405 572 497 552 505 559 608 Q525 619 494 609L481 413 449 417 444 567Q410 579 380 568L373 427 245 437Q225 551 232 626Q220 643 164 636L151 430 145 428 138 595Q115 609 70 602L70 495 52 488 51 397 37 392 26 186 42 180 18 164Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/b-004.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 948 893'><path fill-rule='evenodd' d='M255 236H280L291 324 652 318 657 239H681L679 344Q633 375 658 454Q700 525 632 570L629 722Q606 733 582 720L573 591 506 605 499 777Q468 795 446 780L432 606 369 595 365 724Q344 733 317 724L307 574Q244 528 280 450Q302 389 260 343Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/j-001.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 694 825'><path fill-rule='evenodd' d='M163 87L142 59 154 52 150 41 163 35 173 47 190 38 187 29 202 21 207 37 230 29 229 16 243 16 246 29 270 20 259 62 270 67 278 56 274 85Q332 107 333 134Q298 118 243 145C156 161 156 249 201 259Q234 305 222 383L204 363Q185 478 209 518Q197 526 188 494Q169 419 124 400Q165 538 216 532L216 539 191 549C224 603 312 661 330 628L324 655C439 643 449 614 557 625Q611 628 632 605Q653 645 548 698Q641 708 667 665C702 731 453 953 125 587L100 590 89 564 98 551 63 448Q14 443 25 351L21 341Q14 218 100 150L92 145 99 129Z M165 70Q190 42 195 69L169 82Z M208 51Q250 32 238 60L211 62Z M25 402L44 362 49 405Z M33 409L55 409 54 444Z M220 644Q299 740 324 695Z M333 699L410 717 311 732Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/j-002.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 847'><path fill-rule='evenodd' d='M184 592L202 421Q191 360 245 337Q217 230 389 199C425 190 405 154 436 155S453 191 483 197Q663 233 646 342Q648 353 673 367Q715 387 709 431L716 639 688 655 607 635 567 643 575 691 555 701 454 684Q411 732 317 712Q352 621 271 657L223 621 192 606Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/j-003.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 648 893'><path fill-rule='evenodd' d='M140 240L171 237 179 135 Q281 106 477 130 L480 240 518 250 511 676 478 698 473 787 Q376 849 209 807 L184 787 180 692 152 673Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/j-004.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 580 893'><path fill-rule='evenodd' d='M257 102Q280 97 311 102L316 784Q288 806 252 789Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/o-001.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 474 843'><path fill-rule='evenodd' d='M21 411L23 283 63 245 79 187 96 123 135 74 150 72 181 23 211 17 302 21 324 35 388 118 415 223 428 262 444 278 451 353 427 405 455 416 455 449 437 460 407 529 404 638 379 713 357 735Q311 874 271 800Q244 774 223 805Q186 865 146 752L119 722 88 644 77 531 34 503 20 420 34 413Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/p-001.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1106'><path fill-rule='evenodd' d='M199 108C188 9 1045 23 1044 118Q1043 141 1005 155L1037 260Q1269 747 882 883Q908 1022 608 1031Q284 1020 297 881Q-35 663 198 223L234 146Q199 134 199 108Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/p-002.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 796 1024'><path fill-rule='evenodd' d='M252 227Q360 199 527 225L550 273 578 265 590 299 564 308C644 506 694 798 526 845L532 890C510 932 291 942 260 897L267 858C97 799 148 512 216 313L193 303 205 272 227 281Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/p-003.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'><path fill-rule='evenodd' d='M255 346C287 307 739 315 780 351Q749 466 640 490Q623 558 657 586Q723 633 615 650Q465 678 339 621C332 593 411 600 391 484Q290 464 255 346Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/w-001.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 565'><path fill-rule='evenodd' d='M77 399 Q89 277 178 271L277 259V238H284L287 248Q825 249 814 313 Q806 343 730 343 L296 371V388H285V354Q170 352 161 381Q154 416 77 403Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/w-002.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 661'><path fill-rule='evenodd' d='M196 166Q234 177 260 183L282 183 289 164 323 149 348 251 324 292Q746 407 759 501Q759 538 652 523L325 465 320 434 255 425 247 408 189 395 183 287 246 299 243 244Q199 222 196 166Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/w-003.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1263 639'><path fill-rule='evenodd' d='M124 350L188 294Q300 256 897 224L898 250 1113 253 1109 328 1122 333 1121 346 1104 352 1101 428 898 425 895 452Q412 427 194 391Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/z-001.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 637 893'><path fill-rule='evenodd' d='M139 383Q39 64 311 79Q514 83 469 320V385Q520 429 474 458L504 549 475 625 482 646 447 714 414 737 429 817 192 820 195 735 162 706 139 639 118 587 135 580 106 514 139 465Q83 428 139 383Z M161 274L281 201 276 175Q300 92 334 179L310 183V203L379 198 447 270Q478 104 313 106Q114 101 161 274Z M134 409L135 436 147 440 155 422Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/z-002.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 893'><path fill-rule='evenodd' d='M176 303Q172 220 337 279V186L310 184 337 113 375 179 360 186Q374 317 424 313Q479 322 634 266L588 313Q537 379 555 514L567 566 553 756 546 756 530 579 518 585 529 821Q488 771 484 585L387 580Q351 780 315 790L354 569 368 519 378 413Q317 327 176 303Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/z-003.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 564 893'><path fill-rule='evenodd' d='M117 259L169 249V194H154Q188 144 178 85Q196 65 229 87Q198 138 240 192H220V249L329 246V182H312Q350 126 331 86Q354 69 377 88Q355 133 390 181H372L375 245 431 257V269L413 292 445 279 420 337 441 361H459L440 392Q445 460 379 500L419 817Q370 834 329 612Q317 777 302 764Q277 755 260 519H231Q206 811 144 831L169 506 157 472 173 415Q184 330 117 259Z M377 367Q450 410 392 464Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/z-004.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 699 893'><path fill-rule='evenodd' d='M160 203Q263 193 492 203Q354 278 370 547L382 607 373 645Q377 736 421 787Q423 827 327 827Q230 826 241 788Q282 730 283 647L276 605 286 550Q288 252 160 203Z'/></svg>") center / contain no-repeat;
+}
+
+
+/* 两张牛骨资料照保留右下角馆方署名，柔化周边底色。 */
+img[src$="/exhibits/o-002.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 389 600'><filter id='soft'><feGaussianBlur stdDeviation='2'/></filter><path fill-rule='evenodd' filter='url(%23soft)' d='M160 68L186 82 186 93 210 111 214 120Q236 111 250 154L268 164 280 214 264 216 263 254 287 245 300 262 314 309Q337 419 317 453L315 482 303 486 299 480 287 485 286 494 307 505 308 525 239 540 152 538Q58 539 56 490L53 453 62 424 48 417 44 407 55 352 87 307 101 311 110 271 80 278 128 186Z M200 159L190 203 201 199Z'/><rect x='225' y='533' width='154' height='61' rx='5'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/o-003.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 436 600'><filter id='soft'><feGaussianBlur stdDeviation='2'/></filter><path fill-rule='evenodd' filter='url(%23soft)' d='M154 5L190 39 191 59 202 63 206 97 213 81 235 91 244 70 274 60 292 102 376 249 376 289 390 316 390 340 376 351 369 372 345 383 344 404 324 405 324 416 317 418 322 449 309 459 300 502 299 547 261 571 199 575 184 556 179 530 159 525 160 505 113 505 64 490 57 479 69 404 112 312Q120 294 143 291L145 270 130 265 121 250 94 242 116 168 114 151 129 88 137 86 134 62Z M193 242L224 275 221 280 194 269Z M293 326L309 314 318 384 290 370Z'/><rect x='272' y='533' width='154' height='61' rx='5'/></svg>") center / contain no-repeat;
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#17302C"/>
+  <!-- 卜骨: 骨版轮廓 + 钻凿圆点 + 刻痕 -->
+  <path d="M22 10h20c4 0 6 3 6 7v30c0 4-2 7-6 7H22c-4 0-6-3-6-7V17c0-4 2-7 6-7z"
+        fill="none" stroke="#D6B675" stroke-width="2.2"/>
+  <g fill="#82B6A6">
+    <circle cx="26" cy="22" r="2.4"/>
+    <circle cx="38" cy="30" r="2.4"/>
+    <circle cx="27" cy="39" r="2.4"/>
+  </g>
+  <g stroke="#F3EBD8" stroke-width="1.5" opacity="0.75">
+    <path d="M31 18h5M31 21h3"/>
+    <path d="M31 34h5M31 37h4"/>
+    <path d="M31 44h6"/>
+  </g>
+</svg>

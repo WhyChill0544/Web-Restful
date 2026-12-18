@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#17302C"/>
+  <!-- 青铜鼎: 双耳 + 方腹 + 三足, 用回纹暗示纹饰 -->
+  <g fill="none" stroke="#D6B675" stroke-width="2.2" stroke-linecap="square">
+    <path d="M18 16c0-4 4-6 6-6M46 16c0-4-4-6-6-6"/>
+    <path d="M14 18h36v6H14z"/>
+    <path d="M16 24v18h32V24"/>
+    <path d="M22 42v10M32 42v10M42 42v10"/>
+  </g>
+  <g fill="#82B6A6" opacity="0.85">
+    <rect x="21" y="30" width="4" height="4"/>
+    <rect x="30" y="30" width="4" height="4"/>
+    <rect x="39" y="30" width="4" height="4"/>
+  </g>
+</svg>

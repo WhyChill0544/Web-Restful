@@ -6,3 +6,80 @@ GET http://127.0.0.1:8080/restful/api/my/school
 
 ### 预期 200 和 Hello
 GET http://127.0.0.1:8080/restful/api/test/hello
+
+### 分类列表，预期 code=0；空库导入 demo.sql 后有 6 个分类
+POST http://127.0.0.1:8080/restful/api/category/list
+Content-Type: application/json;charset=UTF-8
+
+{}
+
+### 青铜器分类的展品列表，预期 code=0；演示数据有 4 件，请将 categoryId 换成列表中编号 B 的实际 ID
+POST http://127.0.0.1:8080/restful/api/exhibit/list
+Content-Type: application/json;charset=UTF-8
+
+{"categoryId": 1}
+
+### 新增分类，预期 code=0，返回新记录的真实 id 与默认图标 builtin:default.svg
+### 注意：编号不能与已有分类重复；此请求会写入数据库，测完请用 category/delete 删除
+POST http://127.0.0.1:8080/restful/api/category/add
+Content-Type: application/json;charset=UTF-8
+
+{"code": "T001", "title": "示例分类"}
+
+### 修改分类，预期 code=0，id 不变、图标保留
+### 把 id 换成自己刚新增的测试分类 id；不要对正式分类发这个请求
+POST http://127.0.0.1:8080/restful/api/category/update
+Content-Type: application/json;charset=UTF-8
+
+{"id": 99999, "code": "T001", "title": "示例分类（改名）"}
+
+### 删除分类，预期 code=0（仅删除自己的测试分类；非空分类会返回 code=5 提示先处理展品）
+### 请把 id 换成自己的测试分类 id
+POST http://127.0.0.1:8080/restful/api/category/delete
+Content-Type: application/json;charset=UTF-8
+
+{"id": 99999}
+
+### 新增展品，预期 code=0，返回真实 id，categoryId 由入口带入
+### 此请求会写入数据库，测完请用 exhibit/delete 删除
+POST http://127.0.0.1:8080/restful/api/exhibit/add
+Content-Type: application/json;charset=UTF-8
+
+{"code": "T-001", "name": "示例展品", "categoryId": 1, "description": "仅用于接口测试，测完删除。"}
+
+### 修改展品，预期 code=0，所属分类保持数据库中的归属
+### id 和 categoryId 都必须提供：categoryId 须为展品的实际所属分类（正整数）
+### 请把 id 和 categoryId 换成自己的测试展品；缺少或填错 categoryId 会被拒绝
+POST http://127.0.0.1:8080/restful/api/exhibit/update
+Content-Type: application/json;charset=UTF-8
+
+{"id": 99999, "code": "T-001", "name": "示例展品（改名）", "categoryId": 1, "description": "仅用于接口测试。"}
+
+### 删除展品，预期 code=0
+### id 和 categoryId 都必须提供：缺少 categoryId 返回 code=2，填错分类返回 code=5，均不会删除记录
+### 请把 id 和 categoryId 换成自己的测试展品
+POST http://127.0.0.1:8080/restful/api/exhibit/delete
+Content-Type: application/json;charset=UTF-8
+
+{"id": 99999, "categoryId": 1}
+
+### 上传展品图片，预期 code=0
+### id 和 categoryId 都是必填：缺少 categoryId、categoryId 非正整数或与展品实际归属不一致都会被拒绝
+### 文件路径请改成自己的测试图片；此请求会写入磁盘与数据库，测完请删除测试展品
+POST http://127.0.0.1:8080/restful/api/upload/exhibit
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryTest
+
+------WebKitFormBoundaryTest
+Content-Disposition: form-data; name="id"
+
+99999
+------WebKitFormBoundaryTest
+Content-Disposition: form-data; name="categoryId"
+
+1
+------WebKitFormBoundaryTest
+Content-Disposition: form-data; name="file"; filename="test.png"
+Content-Type: image/png
+
+< C:\path\to\test.png
+------WebKitFormBoundaryTest--

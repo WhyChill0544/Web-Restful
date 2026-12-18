@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#17302C"/>
+  <!-- 白陶瓿: 广肩鼓腹 + 圈足, 以回纹表示刻纹 -->
+  <g fill="none" stroke="#D6B675" stroke-width="2.2">
+    <path d="M22 14h20"/>
+    <path d="M22 14c-6 4-9 10-9 16s4 12 10 15"/>
+    <path d="M42 14c6 4 9 10 9 16s-4 12-10 15"/>
+    <path d="M23 45h18l-3 8H26z"/>
+  </g>
+  <g fill="none" stroke="#82B6A6" stroke-width="1.6" opacity="0.9">
+    <path d="M22 24h5v5h-5z"/>
+    <path d="M32 24h5v5h-5z"/>
+    <path d="M27 32h5v5h-5z"/>
+    <path d="M37 32h5v5h-5z"/>
+  </g>
+</svg>
