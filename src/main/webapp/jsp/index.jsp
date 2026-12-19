@@ -9,9 +9,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>刻与铸｜商朝文物展</title>
-    <link rel="icon" href="<%=basePath%>/icon/favicon-32x32.png">
-    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang10">
-    <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang4">
+    <link rel="icon" type="image/svg+xml" href="<%=basePath%>/images/default.svg?v=ding2">
+    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang13">
+    <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang13">
     <script src="<%=basePath%>/js/jquery/jquery.min.js"></script>
     <script src="<%=basePath%>/js/main.js"></script>
 </head>
@@ -35,7 +35,7 @@
 
 <div class="stage">
     <nav class="nav" id="nav" aria-label="功能区">
-        <a class="nav-item" id="navManage" href="javascript:void(0)">
+        <a class="nav-item" id="navManage" href="#viewManage">
             <svg class="nav-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M4 4H14V14H4ZM18 4H28V14H18ZM4 18H14V28H4ZM23 17V29M17 23H29"/>
             </svg>
@@ -64,11 +64,11 @@
 
         <!-- 分类展板 -->
         <section id="viewBoard" class="hidden">
-            <div class="board">
+            <div class="board" aria-label="分类展板">
                 <button class="page-turn" id="btnPrev" disabled>前一项</button>
                 <div class="board-page">
                     <div class="board-stage">
-                        <dl class="label-fields">
+                        <dl class="label-fields" aria-label="展品信息">
                             <dt>ID</dt><dd id="exhibitId">—</dd>
                             <dt>展品编号</dt><dd id="exhibitCode">—</dd>
                             <dt>所属分类</dt><dd id="exhibitCategory">—</dd>
@@ -76,24 +76,23 @@
                         <div class="board-figure is-empty" id="boardFigure">
                             <img id="boardImage" alt="">
                             <div class="no-photo-note">
-                                <div class="empty-mark">待 图</div>
                                 <div class="empty-text">这件展品还没有图片</div>
-                                <div class="empty-action">点击右侧「图」上传图片</div>
+                                <div class="empty-action">选择「上传」补充展品照片</div>
                             </div>
                             <div class="empty-note">
-                                <div class="empty-mark">未 陈</div>
-                                <div class="empty-text">本类尚无展品</div>
-                                <div class="empty-action">点击右侧「增」添加第一件</div>
+                                <img class="empty-mark" src="<%=basePath%>/images/exhibits/b-003.jpg" alt="">
+                                <div class="empty-text" role="status">本类尚无展品</div>
+                                <div class="empty-action">选择「新增」添加第一件展品</div>
                             </div>
                         </div>
                         <div class="board-actions">
-                            <button id="btnAdd" title="新增展品" aria-label="新增展品">增</button>
-                            <button id="btnEdit" title="修改" aria-label="修改" disabled>改</button>
-                            <button id="btnDelete" title="删除" aria-label="删除" disabled>删</button>
-                            <button id="btnUpload" title="上传图片" aria-label="上传图片" disabled>图</button>
+                            <button id="btnAdd" title="新增展品" aria-label="新增展品">新增</button>
+                            <button id="btnEdit" title="修改" aria-label="修改" disabled>修改</button>
+                            <button id="btnDelete" title="删除" aria-label="删除" disabled>删除</button>
+                            <button id="btnUpload" title="上传图片" aria-label="上传图片" disabled>上传</button>
                         </div>
                     </div>
-                    <h2 id="exhibitName">请先添加数据</h2>
+                    <h2 id="exhibitName" aria-live="polite">请先添加数据</h2>
                     <div id="exhibitDesc" tabindex="0" aria-label="展品介绍"></div>
                     <div id="boardCounter"></div>
                 </div>
@@ -101,15 +100,15 @@
             </div>
 
             <!-- 新增 / 修改表单 -->
-            <div class="editor hidden" id="exhibitEditor">
+            <div class="editor hidden" id="exhibitEditor" role="dialog" aria-labelledby="exhibitEditorTitle">
                 <h3 class="editor-title" id="exhibitEditorTitle">新增展品</h3>
                 <div class="field">
                     <label for="fCode">展品编号</label>
-                    <input type="text" id="fCode" maxlength="20" placeholder="例如 B-005">
+                    <input type="text" id="fCode" required maxlength="20" placeholder="例如 B-005">
                 </div>
                 <div class="field">
                     <label for="fName">展品名称</label>
-                    <input type="text" id="fName" maxlength="80" placeholder="例如 青铜爵">
+                    <input type="text" id="fName" required maxlength="80" placeholder="例如 青铜爵">
                 </div>
                 <div class="field">
                     <span>所属分类</span>
@@ -127,19 +126,20 @@
             </div>
 
             <!-- 上传图片 -->
-            <div class="editor hidden" id="uploadEditor">
-                <h3 class="editor-title">上传图片</h3>
+            <div class="editor hidden" id="uploadEditor" role="dialog" aria-labelledby="uploadTitle">
+                <h3 class="editor-title" id="uploadTitle">上传图片</h3>
                 <div class="field-hint" id="uploadTarget"></div>
-                <div class="field">
-                    <label for="fFile">选择图片</label>
-                    <input type="file" id="fFile" accept="image/jpeg,image/png,image/gif">
-                    <div class="field-hint">支持 JPG、PNG、GIF，不超过 5 MB。选择后会先预览，确认无误再上传。</div>
+                <div class="file-row">
+                    <label class="file-choice">
+                        <span>浏览…</span>
+                        <input type="file" id="fFile" accept="image/jpeg,image/png,image/gif" aria-label="选择展品图片" aria-describedby="uploadHint">
+                    </label>
+                    <span id="exhibitFilename" aria-live="polite">未选择文件</span>
                 </div>
-                <div class="field">
-                    <img id="exhibitPreview" class="preview hidden" alt="待上传图片预览">
-                </div>
+                <div class="field-hint" id="uploadHint">支持 JPG、PNG、GIF，最大 5 MB。选好图片后可预览。</div>
+                <img id="exhibitPreview" class="preview hidden" alt="待上传图片预览">
                 <div class="editor-actions">
-                    <button class="btn btn-primary" id="btnUploadSave">上传</button>
+                    <button class="btn btn-primary" id="btnUploadSave" disabled>上传</button>
                     <button class="btn btn-ghost" id="btnUploadCancel">取消</button>
                 </div>
             </div>
@@ -151,21 +151,21 @@
                 <span class="icon-target">ID <b id="iconTarget"></b><span id="iconTitle"></span></span>
                 <label class="file-choice">
                     <span>浏览…</span>
-                    <input type="file" id="cFile" accept="image/jpeg,image/png,image/gif" aria-label="选择分类图标">
+                    <input type="file" id="cFile" accept="image/jpeg,image/png,image/gif" aria-label="选择分类图标" aria-describedby="iconFilename">
                 </label>
-                <span id="iconFilename"></span>
+                <span id="iconFilename" aria-live="polite"></span>
                 <img id="categoryPreview" class="hidden" alt="待上传图标预览">
                 <div class="mgr-buttons">
-                    <button id="btnIconSave">上传</button>
+                    <button id="btnIconSave" disabled>上传</button>
                     <button id="btnIconCancel">取消</button>
                 </div>
             </div>
-            <div class="mgr-tools">
+            <div class="mgr-tools" id="categoryConsole">
                 <label class="mgr-id">ID
-                    <input type="text" id="cId" readonly placeholder="自动">
+                    <input type="text" id="cId" readonly tabindex="-1" placeholder="自动">
                 </label>
-                <label>分类编号<input type="text" id="cCode" maxlength="20"></label>
-                <label>分类标题<input type="text" id="cTitle" maxlength="50"></label>
+                <label>分类编号<input type="text" id="cCode" required maxlength="20"></label>
+                <label>分类标题<input type="text" id="cTitle" required maxlength="50"></label>
                 <div class="mgr-buttons">
                     <button id="btnRefresh">刷新列表</button>
                     <button id="btnAddCategory">添加记录</button>
@@ -189,7 +189,7 @@
                         </td>
                     </tr>
                 </template>
-                <div class="mgr-list">
+                <div class="mgr-list" role="region" aria-label="分类记录">
                     <table class="table" aria-label="分类列表">
                         <thead>
                         <tr>
@@ -217,8 +217,8 @@
     <div>江西财经大学 · 软件与物联网工程学院 · Web服务与RESTful技术</div>
 </footer>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<script src="<%=basePath%>/js/exhibition.js?v=shang10"></script>
+<script src="<%=basePath%>/js/exhibition.js?v=shang13"></script>
 </body>
 </html>

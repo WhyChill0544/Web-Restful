@@ -1,12 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" fill="#17302C"/>
-  <!-- 默认分类图标: 素面展台, 表示尚未设置图标 -->
-  <g fill="none" stroke="#A88A52" stroke-width="2" stroke-dasharray="4 4">
-    <rect x="14" y="14" width="36" height="36"/>
-  </g>
-  <g fill="none" stroke="#D6B675" stroke-width="2.2" stroke-linejoin="round">
-    <path d="M24 42V28l8-6 8 6v14"/>
-    <path d="M28 42V33h8v9"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 627 655" fill="#ac7b35">
+    <title>商代青铜方鼎</title>
+    <path fill-rule="evenodd" d="M17 147H53L48 30Q83 6 120 24L133 147 466 138 471 39Q480 7 551 25L558 35 554 143 609 146 607 171 585 181 598 191 586 399 571 405 572 497 552 505 559 608 Q525 619 494 609L481 413 449 417 444 567Q410 579 380 568L373 427 245 437Q225 551 232 626Q220 643 164 636L151 430 145 428 138 595Q115 609 70 602L70 495 52 488 51 397 37 392 26 186 42 180 18 164Z"/>
 </svg>
