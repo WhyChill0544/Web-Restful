@@ -4,8 +4,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.io.Serializable;
 
@@ -15,10 +13,16 @@ import java.io.Serializable;
  * 子类可重载getId()函数重定义id的列名映射和生成策略.
  */
 @MappedSuperclass
-@Getter
-@Setter
 public abstract class IdEntity implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     protected long id = 0;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
 }

@@ -4,8 +4,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  * 文物展品. 对应 T_Exhibit 表, 主键 id 由 IdEntity 统一定义.
@@ -22,8 +20,6 @@ import lombok.Setter;
         @NamedQuery(name = "Exhibit.findByCategoryAndCode",
                 query = "select e from Exhibit e where e.categoryId = :categoryId and e.code = :code")
 })
-@Getter
-@Setter
 public class Exhibit extends IdEntity {
 
     private String code;
@@ -37,4 +33,44 @@ public class Exhibit extends IdEntity {
     private String photo;
 
     private String description;
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Long getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(Long categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
 }

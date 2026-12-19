@@ -4,8 +4,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  * 文物分类. 对应 T_Category 表, 主键 id 由 IdEntity 统一定义.
@@ -20,8 +18,6 @@ import lombok.Setter;
         @NamedQuery(name = "Category.countAll",
                 query = "select count(c) from Category c")
 })
-@Getter
-@Setter
 public class Category extends IdEntity {
 
     private String code;
@@ -30,4 +26,28 @@ public class Category extends IdEntity {
 
     /** 图标存储键; 为空时前端使用随项目发布的默认图标 */
     private String icon;
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getIcon() {
+        return icon;
+    }
+
+    public void setIcon(String icon) {
+        this.icon = icon;
+    }
 }
