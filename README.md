@@ -29,9 +29,9 @@ https://github.com/WhyChill0544/Web-Restful.git
 
 ## 3. 建表并导入演示数据
 
-本项目用 SQL 脚本建表，Hibernate 不会自动建表（`hbm2ddl.auto=none`），所以**必须先执行脚本再运行网页**。
+**要看到完整的 6 个分类和 42 件展品，请按顺序执行下面两个脚本。** 图片已随仓库下载到 [images](src/main/webapp/images/)，无需另存。
 
-按顺序执行两个脚本，可以在 SSMS 里打开执行，也可以用命令行：
+Hibernate 不会自动建表（`hbm2ddl.auto=none`）。在 SQL Server Management Studio（SSMS）中连接自己的 SQL Server，依次打开两个脚本，分别按 F5 执行。也可以使用以下命令。
 
 ```text
 sqlcmd -S 127.0.0.1,1433 -U sa -P 你的密码 -C -f 65001 -i db\exhibition.sql
@@ -41,11 +41,11 @@ sqlcmd -S 127.0.0.1,1433 -U sa -P 你的密码 -C -f 65001 -i db\demo.sql
 | 脚本 | 作用 |
 | --- | --- |
 | `db/exhibition.sql` | 建 `T_Category`（分类）和 `T_Exhibit`（展品）两张表及外键 |
-| `db/demo.sql` | 六个分类和四十二件商代展品，可选（[素材来源](src/main/webapp/images/credits.md)） |
+| `db/demo.sql` | 导入分类、展品介绍和图片路径（[素材来源](src/main/webapp/images/credits.md)） |
 
 两个脚本都可以**重复执行**，表已存在或数据已在时不会重复插入，也不会删除已有数据。
 
-已有初版演示数据时，可重跑 `db/demo.sql` 更新原始展签。脚本会保留已编辑的介绍，并补回缺失的演示记录。
+已有旧版数据的组员拉取更新后，可重跑 `db/demo.sql` 更新原始展签。脚本会保留已编辑的介绍，并补回缺失的演示记录。通过网页自行上传的图片只保存在本机，不会随 Git 同步。
 
 > 用 `sqlcmd` 时务必带 `-f 65001`，否则中文语句会因为编码问题被跳过而不报错。
 > 用 SSMS 直接打开文件执行则不需要这个参数。
