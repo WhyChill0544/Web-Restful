@@ -26,6 +26,8 @@
 
 展名使用 [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) 的本地字形子集，许可见 [OFL.txt](../fonts/OFL.txt)。
 
+展板背景 `shang-landscape.jpg` 为本项目用 OpenAI 图像生成工具制作的青绿山水装饰画。展品照片仍用上表所列馆藏原图。
+
 ## 展签参考
 
 克利夫兰艺术博物馆藏品及两件刻辞牛骨、白陶刻纹豆见上表。其余展签参考以下馆藏说明，结合展图撰写。

@@ -259,6 +259,7 @@ $(document).ready(function () {
             if (token !== state.requestToken) return;
             onResult(response, function (res) {
                 state.exhibits = res.data || [];
+                renderThumbnails();
                 setCategoryPhoto(category, state.exhibits);
                 state.index = 0;
                 if (keepId) {
@@ -320,6 +321,24 @@ $(document).ready(function () {
         target.scrollTop = 0;
     }
 
+    // 只在重新读取本分类时生成缩略图，翻页沿用原有按钮和焦点。
+    function renderThumbnails() {
+        var $strip = $("#boardThumbnails").empty();
+        $.each(state.exhibits, function (i, item) {
+            var $button = $("<button type='button'>").attr({
+                title: item.name,
+                "aria-label": "查看第" + (i + 1) + "件：" + item.name
+            }).appendTo($strip);
+            if (item.photo) {
+                $("<img alt='' loading='lazy'>").one("error", function () {
+                    $button.text(i + 1);
+                }).attr("src", assetUrl(item.photo)).appendTo($button);
+            } else {
+                $button.text(i + 1);
+            }
+        });
+    }
+
     function renderBoard(loading) {
         var cat = state.currentCategory;
         var item = currentExhibit();
@@ -327,8 +346,18 @@ $(document).ready(function () {
 
         $(".board").attr("aria-busy", loading ? "true" : null);
         $("#btnAdd").prop("disabled", !!loading);
-        $("#boardCounter").text(loading ? "" : (total ? state.index + 1 : 0) + " / " + total);
-        $("#exhibitCategory").text(cat ? cat.title : "—");
+        $("#boardCounter").toggleClass("hidden", !!loading);
+        $("#boardCounter b").text(item ? state.index + 1 : 0);
+        $("#boardCounter span").text(total);
+        $("#exhibitCategory, #stageCategory").text(cat ? cat.title : "—");
+        var $strip = $("#boardThumbnails");
+        if (loading) $strip.empty();
+        if (item) {
+            var active = $strip.children().removeAttr("aria-current").eq(state.index).attr("aria-current", "true")[0];
+            if ($strip[0].scrollWidth > $strip[0].clientWidth) {
+                active.scrollIntoView({ block: "nearest", inline: "nearest" });
+            }
+        }
 
         // 每次渲染先复位图片区域, 清掉上一件留下的 src / alt / 内联 display,
         // 再按 空分类 / 有展品无图 / 正常图片 三种状态分别设置
@@ -364,7 +393,7 @@ $(document).ready(function () {
         }
 
         var name = item ? item.name : (cat ? cat.title : "");
-        $("#exhibitName").text(name).toggleClass("long-name", name.length > 16).scrollTop(0);
+        $("#exhibitName").text(name).toggleClass("long-name", name.length > 10).scrollTop(0);
         $(".label-fields").scrollTop(0);
 
         // 首尾边界与空状态
@@ -783,6 +812,13 @@ $(document).ready(function () {
         if (cat) openCategory(cat);
     });
 
+    $("#boardThumbnails").on("click", "button", function () {
+        var index = $(this).index();
+        if (index === state.index) return;
+        state.index = index;
+        renderBoard();
+    });
+
     $("#btnPrev").on("click", function () {
         if (state.index > 0) { state.index--; renderBoard(); }
     });
@@ -809,6 +845,9 @@ $(document).ready(function () {
     });
 
     $("#btnRefresh").on("click", function () {
+        // 即使数据没变也给出反馈，连续点击时从头播放，不排队。
+        var dim = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? .82 : .36;
+        $(".mgr-list").stop(true, true).fadeTo(95, dim).fadeTo(280, 1);
         resetUploadEditors();
         editCategory(null);
         loadCategories();

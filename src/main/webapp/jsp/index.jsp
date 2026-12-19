@@ -10,8 +10,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>刻与铸｜商朝文物展</title>
     <link rel="icon" type="image/svg+xml" href="<%=basePath%>/images/default.svg?v=ding2">
-    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang13">
-    <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang13">
+    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang17">
+    <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang17">
     <script src="<%=basePath%>/js/jquery/jquery.min.js"></script>
     <script src="<%=basePath%>/js/main.js"></script>
 </head>
@@ -65,38 +65,57 @@
         <!-- 分类展板 -->
         <section id="viewBoard" class="hidden">
             <div class="board" aria-label="分类展板">
-                <button class="page-turn" id="btnPrev" disabled>前一项</button>
+                <div class="board-stage">
+                    <div class="stage-inscription" aria-hidden="true">
+                        <span>商</span><b id="stageCategory"></b>
+                    </div>
+                    <div class="board-figure is-empty" id="boardFigure">
+                        <img id="boardImage" alt="">
+                        <div class="no-photo-note">
+                            <div class="empty-text">这件展品还没有图片</div>
+                            <div class="empty-action">选择「上传」补充展品照片</div>
+                        </div>
+                        <img class="empty-mark" src="<%=basePath%>/images/exhibits/b-003.jpg" alt="">
+                    </div>
+                    <div class="board-nav" role="group" aria-label="浏览同类展品">
+                        <button class="page-turn" id="btnPrev" disabled>前一项</button>
+                        <div id="boardThumbnails"></div>
+                        <button class="page-turn" id="btnNext" disabled>后一项</button>
+                    </div>
+                </div>
                 <div class="board-page">
-                    <div class="board-stage">
-                        <dl class="label-fields" aria-label="展品信息">
-                            <dt>ID</dt><dd id="exhibitId">—</dd>
-                            <dt>展品编号</dt><dd id="exhibitCode">—</dd>
-                            <dt>所属分类</dt><dd id="exhibitCategory">—</dd>
-                        </dl>
-                        <div class="board-figure is-empty" id="boardFigure">
-                            <img id="boardImage" alt="">
-                            <div class="no-photo-note">
-                                <div class="empty-text">这件展品还没有图片</div>
-                                <div class="empty-action">选择「上传」补充展品照片</div>
-                            </div>
-                            <div class="empty-note">
-                                <img class="empty-mark" src="<%=basePath%>/images/exhibits/b-003.jpg" alt="">
-                                <div class="empty-text" role="status">本类尚无展品</div>
-                                <div class="empty-action">选择「新增」添加第一件展品</div>
-                            </div>
-                        </div>
-                        <div class="board-actions">
-                            <button id="btnAdd" title="新增展品" aria-label="新增展品">新增</button>
-                            <button id="btnEdit" title="修改" aria-label="修改" disabled>修改</button>
-                            <button id="btnDelete" title="删除" aria-label="删除" disabled>删除</button>
-                            <button id="btnUpload" title="上传图片" aria-label="上传图片" disabled>上传</button>
-                        </div>
+                    <div class="catalog-heading">
+                        <svg viewBox="0 0 56 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <use href="#horn"/><use href="#horn" transform="translate(56 0) scale(-1 1)"/>
+                        </svg>
+                        商代图录<span id="boardCounter"><b></b> / <span></span></span>
                     </div>
                     <h2 id="exhibitName" aria-live="polite">请先添加数据</h2>
+                    <dl class="label-fields" aria-label="展品信息">
+                        <div><dt>展品编号</dt><dd id="exhibitCode">—</dd></div>
+                        <div><dt>所属分类</dt><dd id="exhibitCategory">—</dd></div>
+                        <div><dt>ID</dt><dd id="exhibitId">—</dd></div>
+                    </dl>
+                    <div class="empty-note">
+                        <div class="empty-text" role="status">本类尚无展品</div>
+                        <div class="empty-action">选择「新增」添加第一件展品</div>
+                    </div>
                     <div id="exhibitDesc" tabindex="0" aria-label="展品介绍"></div>
-                    <div id="boardCounter"></div>
+                    <div class="board-actions">
+                        <button class="btn btn-primary" id="btnAdd" aria-label="新增展品">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M12 4V20"/></svg>新增
+                        </button>
+                        <button class="btn" id="btnEdit" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4L8 20l-5 1Z M14 6l4 4M13 21h8"/></svg>修改
+                        </button>
+                        <button class="btn" id="btnUpload" aria-label="上传图片" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v5h18v-5M12 15V3M6 9l6-6 6 6"/></svg>上传
+                        </button>
+                        <button class="btn" id="btnDelete" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>删除
+                        </button>
+                    </div>
                 </div>
-                <button class="page-turn" id="btnNext" disabled>后一项</button>
             </div>
 
             <!-- 新增 / 修改表单 -->
@@ -219,6 +238,6 @@
 
 <div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<script src="<%=basePath%>/js/exhibition.js?v=shang13"></script>
+<script src="<%=basePath%>/js/exhibition.js?v=shang17"></script>
 </body>
 </html>
