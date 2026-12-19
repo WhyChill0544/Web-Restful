@@ -8,17 +8,10 @@
 
 ## 2. 在 SSMS 建库并导入展品
 
-打开 SSMS，连接本机 SQL Server，点「新建查询」，粘贴下面的建库脚本，按 **F5** 执行。已有 `restful` 库可跳过这一步。
+打开 SSMS，连接本机 SQL Server。点「文件 → 打开 → 文件」（`Ctrl + O`），进入项目的 `db` 文件夹，按顺序执行以下两个文件。
 
-```sql
-IF DB_ID(N'restful') IS NULL
-    CREATE DATABASE [restful];
-```
-
-再按 **Ctrl + O** 依次打开以下文件，每个文件都按 **F5** 完整执行，第一份成功后再执行第二份。
-
-1. [db/exhibition.sql](db/exhibition.sql) 创建分类表和展品表。
-2. [db/demo.sql](db/demo.sql) 导入 **6 个分类、42 件展品**。
+1. 打开 [exhibition.sql](db/exhibition.sql)，按 **F5** 创建 `restful` 数据库和两张表。已有同名库时会沿用原库。
+2. 第一步成功后，打开 [demo.sql](db/demo.sql)，按 **F5** 导入 **6 个分类、42 件展品**。
 
 ## 3. 填写数据库密码并启动
 
