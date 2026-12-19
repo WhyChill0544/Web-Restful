@@ -13,6 +13,8 @@ import jakarta.persistence.Table;
 @NamedQueries({
         @NamedQuery(name = "Exhibit.findByCategory",
                 query = "select e from Exhibit e where e.categoryId = :categoryId order by e.code"),
+        @NamedQuery(name = "Exhibit.navPhotos",
+                query = "select e.categoryId, e.photo from Exhibit e order by e.categoryId, e.code"),
         @NamedQuery(name = "Exhibit.findById",
                 query = "select e from Exhibit e where e.id = :id"),
         @NamedQuery(name = "Exhibit.countByCategory",

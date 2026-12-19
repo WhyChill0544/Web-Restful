@@ -134,24 +134,6 @@ $(document).ready(function () {
         }
     }
 
-    // 按顺序加载缩略图，刷新分类后停止旧队列。
-    function loadNavPhotos(categories, index) {
-        if (categories !== state.categories) return;
-        if (index >= categories.length) {
-            $("#enterHall").prop("disabled", false);
-            return;
-        }
-        var c = categories[index];
-        function next() { loadNavPhotos(categories, index + 1); }
-        request("post", api("/exhibit/list"), { categoryId: c.id }, function (res) {
-            if (categories === state.categories && res && res.code === 0 && state.currentCategory !== c) {
-                setCategoryPhoto(c, res.data || []);
-                if (c.firstPhoto) $("#enterHall").prop("disabled", false);
-            }
-            next();
-        }, next, true);
-    }
-
     function renderNav() {
         var $wrap = $("#navCategories").empty();
         $.each(state.categories, function (i, c) {
@@ -166,7 +148,8 @@ $(document).ready(function () {
             $wrap.append($a);
             setCategoryPhoto(c);
         });
-        $("#enterHall").prop("disabled", state.categories.length > 0);
+        if (!state.categories.length)
+            $wrap.append($("<div id='navStatus'>").text("暂无分类"));
         markActiveNav();
     }
 
@@ -196,35 +179,31 @@ $(document).ready(function () {
     function loadCategories(actionMessage) {
         var token = ++categoryRequest;
         categoryFeedback(actionMessage || "正在查询…");
+        $("#navStatus").text("正在加载展品…");
+        function failed(message) {
+            $("#navStatus").text("加载失败，请在分类管理中刷新");
+            categoryError(message);
+        }
         request("post", api("/category/list"), {}, function (response) {
             if (token !== categoryRequest) return;
             onResult(response, function (res) {
                 var categories = res.data || [];
-                // 只在列表发生变化时重建，等待展品查询时沿用同一分类的首图。
+                // 首图和数量随分类一起返回。数据没变时保留原节点，避免导航闪动。
                 var unchanged = categories.length === state.categories.length && categories.every(function (c, i) {
                     var old = state.categories[i];
-                    return old.id === c.id && old.title === c.title && old.code === c.code && old.icon === c.icon;
+                    return old.id === c.id && old.title === c.title && old.code === c.code &&
+                        old.icon === c.icon && old.count === c.count && old.firstPhoto === c.firstPhoto;
                 });
-                if (unchanged && categories.length) {
-                    // 保留已有节点和首图，替换数组以停止上一次的查询队列。
-                    state.categories = state.categories.slice();
-                } else {
-                    $.each(categories, function (i, c) {
-                        var old = findCategory(c.id);
-                        if (old) {
-                            c.firstPhoto = old.firstPhoto;
-                            c.count = old.count;
-                        }
-                    });
+                if (!unchanged || !categories.length) {
                     state.categories = categories;
                     renderCategoryTable();
                     renderNav();
                 }
-                loadNavPhotos(state.categories, 0);
+                $("#enterHall").prop("disabled", false);
                 categoryFeedback(actionMessage || res.description);
-            }, categoryError);
+            }, failed);
         }, function (xhr) {
-            if (token === categoryRequest) categoryError(failMessage(xhr, "读取分类失败"));
+            if (token === categoryRequest) failed(failMessage(xhr, "读取分类失败"));
         }, true);
     }
 

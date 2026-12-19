@@ -170,6 +170,11 @@ button:active:not(:disabled) { filter: brightness(.9); }
     background: url("../images/grain.svg"), linear-gradient(95deg, #ecdfc6, var(--paper) 42%, #f3e7ce);
     color: var(--ink);
 }
+#navStatus {
+    padding: 1.5em .5em;
+    text-align: center;
+    color: var(--ink);
+}
 #navCategories {
     flex: 1;
     min-height: 0;

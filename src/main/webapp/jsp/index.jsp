@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>刻与铸｜商朝文物展</title>
     <link rel="icon" type="image/svg+xml" href="<%=basePath%>/images/default.svg?v=ding2">
-    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang17">
+    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang20">
     <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang19">
     <script src="<%=basePath%>/js/jquery/jquery.min.js"></script>
     <script src="<%=basePath%>/js/main.js"></script>
@@ -41,7 +41,9 @@
             </svg>
             <span class="nav-text">分类管理</span>
         </a>
-        <div id="navCategories"></div>
+        <div id="navCategories">
+            <div id="navStatus" role="status">正在加载展品…</div>
+        </div>
     </nav>
 
     <main class="screen" id="screen">
@@ -238,6 +240,6 @@
 
 <div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<script src="<%=basePath%>/js/exhibition.js?v=shang17"></script>
+<script src="<%=basePath%>/js/exhibition.js?v=shang20"></script>
 </body>
 </html>

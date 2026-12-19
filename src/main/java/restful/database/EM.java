@@ -1,16 +1,20 @@
 package restful.database;
 
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
 public class EM {
 
-    static final EntityManagerFactory emf =
-            Persistence.createEntityManagerFactory("sqlserver");
-    private static final EntityManager entityManager = emf.createEntityManager();
+    private static EntityManager entityManager;
+
+    // 部署时建立连接，不提前开启事务。若数据库尚未就绪，后续请求可以重试。
+    public static synchronized void initialize() {
+        if (entityManager == null)
+            entityManager = Persistence.createEntityManagerFactory("sqlserver").createEntityManager();
+    }
 
     public static EntityManager getEntityManager() {
+        initialize();
         synchronized (EntityManager.class) {
             if (entityManager.getTransaction().isActive() &&
                     entityManager.getTransaction().getRollbackOnly())

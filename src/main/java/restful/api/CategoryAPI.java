@@ -10,7 +10,9 @@ import restful.database.EM;
 import restful.entity.Category;
 
 import jakarta.persistence.EntityManager;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 分类查询、新增、修改、删除.
@@ -33,6 +35,17 @@ public class CategoryAPI {
             try {
                 List<Category> result = em.createNamedQuery("Category.findAll", Category.class)
                         .getResultList();
+                // 只取分类 ID 和图片键，按展板顺序选出每类第一张有图的展品。
+                Map<Long, Category> categories = new HashMap<>();
+                for (Category category : result)
+                    categories.put(category.getId(), category);
+                List<Object[]> photos = em.createNamedQuery("Exhibit.navPhotos", Object[].class)
+                        .getResultList();
+                for (Object[] row : photos) {
+                    Category category = categories.get(row[0]);
+                    if (category != null)
+                        category.includeExhibit((String) row[1]);
+                }
                 return new Result(0, "查询成功", result, "");
             } catch (Exception e) {
                 return new Result(1, "读取分类失败，请稍后重试", null, "");
