@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
   <configuration name="Tomcat-Template" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" ALTERNATIVE_JRE_ENABLED="false">
     <option name="OPEN_IN_BROWSER" value="true" />
-    <option name="OPEN_IN_BROWSER_URL" value="http://127.0.0.1:8080/restful/api/my/hello" />
+    <option name="OPEN_IN_BROWSER_URL" value="http://127.0.0.1:8080/restful/jsp/index.jsp" />
     <deployment>
       <artifact name="restful:war exploded">
         <settings>
