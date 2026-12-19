@@ -11,7 +11,7 @@
     <title>刻与铸｜商朝文物展</title>
     <link rel="icon" type="image/svg+xml" href="<%=basePath%>/images/default.svg?v=ding2">
     <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang17">
-    <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang17">
+    <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang19">
     <script src="<%=basePath%>/js/jquery/jquery.min.js"></script>
     <script src="<%=basePath%>/js/main.js"></script>
 </head>

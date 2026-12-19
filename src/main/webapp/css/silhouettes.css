@@ -58,6 +58,81 @@ img[src$="/exhibits/z-004.jpg"] {
 }
 
 
+img[src$="/exhibits/b-005.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><path fill-rule='evenodd' d='M54 50C57 44 143 43 148 50L146 57Q169 56 169 74Q168 97 142 94L135 98V118Q102 132 66 118V99L60 94Q31 98 32 75Q31 55 56 58ZM55 67Q37 63 38 78Q40 91 55 89L53 79ZM146 69Q164 64 161 80Q160 90 145 87L147 79Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/b-006.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><path fill-rule='evenodd' d='M52 17L59 16L60 37Q100 30 136 37L137 16L145 17L141 42V57L146 58Q151 81 134 95L132 136Q126 139 121 136L119 96L104 94V124H93L91 94L75 96V137Q69 139 65 137L63 97Q44 85 51 59L56 57V42L54 40Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/b-007.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><path fill-rule='evenodd' d='M46 32Q97 40 151 31L136 109Q130 115 107 115V133L103 134L99 131L90 133V115Q67 115 62 110Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/b-008.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 200'><path fill-rule='evenodd' d='M32 69L38 63L59 81L62 74Q58 61 78 57L80 51L76 49L80 46L85 49L82 51V56Q101 57 102 66L105 78Q138 103 108 117L114 158L109 156L96 135L83 139L79 169L76 170L73 139L68 138L63 155H60L61 132Q42 114 56 89ZM104 84Q131 101 110 110L109 97Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/b-009.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 154'><path fill-rule='evenodd' d='M30 109Q23 52 45 66L49 58L102 65L116 61Q132 50 147 57L150 55L149 61L162 87Q161 95 140 79L145 98Q143 102 124 88L125 109L132 111L89 126ZM40 108L41 87L49 89L51 105ZM52 91L79 94L85 92L87 121L44 110L59 104ZM97 118L99 95L106 91L107 115ZM109 88L115 86L121 109L112 113L109 110Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/j-005.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 185'><path fill-rule='evenodd' d='M41 98A58.5 58.5 0 1 0 158 98A58.5 58.5 0 1 0 41 98ZM69.5 98A30 30 0 1 0 129.5 98A30 30 0 1 0 69.5 98Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/j-006.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 179'><path fill-rule='evenodd' d='M68 91L69 71L76 57Q76 47 87 46Q95 35 104 46L105 50L137 57L141 51Q162 58 142 75L136 86L103 123L95 121Q96 135 82 142Q61 132 74 95Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/j-007.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><path fill-rule='evenodd' d='M86 38Q100 43 111 34L117 39C159 47 162 115 115 126C56 141 37 62 73 47Q84 43 89 61L86 70Q74 64 77 81C82 111 133 105 119 75Q113 62 95 62L90 55Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/j-008.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 175'><path fill-rule='evenodd' d='M59 63L70 63L71 55Q100 52 137 55V62L148 64L145 131L137 135L136 142Q106 151 70 142V136L60 133Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/o-004.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 133 200'><path fill-rule='evenodd' d='M57 23Q68 20 76 26Q69 117 80 168L61 170Q50 94 57 23Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/o-005.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 133 200'><path fill-rule='evenodd' d='M48 22L71 24L74 23L76 43L84 44L93 44C85 83 91 128 106 164L103 170L94 172L89 167L84 171L70 175L67 173L63 159Q52 153 46 168L31 177L26 167Q52 108 48 57Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/o-006.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 133 200'><path fill-rule='evenodd' d='M40 59Q55 61 79 51Q84 102 103 148L97 152L89 162L69 148L66 137L58 136L48 132L46 139L35 139Q45 91 39 59Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/p-004.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 200'><path fill-rule='evenodd' d='M54 59Q70 55 96 58L96 69L110 77L119 78Q130 88 121 91Q127 119 95 167Q90 174 68 172Q54 172 48 158Q23 118 30 91Q20 88 31 78L40 77L55 69ZM27 87L29 84L31 86L29 89ZM120 85L124 87L122 90Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/w-004.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 145'><path fill-rule='evenodd' d='M38 20Q47 18 77 23L134 25V37L184 41L180 89L130 87L131 114Q82 112 48 122L39 119Q14 65 38 20ZM124 27H128V36H124ZM81 54L83 53L82 65H86Q90 51 103 55L106 60L99 59L101 64L110 70Q102 67 82 68Q78 92 91 92Q100 92 96 84L92 84L94 79Q103 77 101 91Q97 99 82 93Q74 90 79 60Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/w-005.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 200'><path fill-rule='evenodd' d='M54 17L105 15L108 19L107 76L119 76V81L115 83L120 154L124 166Q127 171 107 177L106 179Q42 191 28 164L31 154L36 83L26 81L27 76H54ZM79 58L81 56L88 59L85 62L81 62Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/w-006.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 200'><path fill-rule='evenodd' d='M53 27L94 27Q92 51 93 85L109 86Q96 148 126 165Q73 197 22 154Q47 140 35 85L54 84ZM69 66Q75 59 81 66Q76 73 69 66ZM38 87H50V91H39ZM68 87L78 88L77 93L68 92ZM96 87L108 88L107 92H96Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/w-007.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><path fill-rule='evenodd' d='M26 58L54 58L57 57Q87 61 149 59Q156 59 160 63L179 69Q157 93 148 95Q105 97 57 97L54 95L24 92ZM53 77A2.5 2.5 0 1 0 58 77A2.5 2.5 0 1 0 53 77Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/z-005.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 200'><path fill-rule='evenodd' d='M22 57Q67 51 125 54Q125 58 112 60Q98 68 96 93L107 101L102 132L95 135L106 174Q83 184 46 173L54 138L48 133L42 104L52 93Q45 65 23 59Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/z-006.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><path fill-rule='evenodd' d='M45 51L64 37L68 33L74 35L73 39Q95 57 118 59Q137 64 140 79L145 77L145 81Q161 86 151 108L145 113L151 115Q151 123 143 120Q137 117 140 110L134 113L135 129Q112 138 84 130L86 116Q74 111 78 86Q70 73 48 65ZM139 85Q154 85 149 100L142 101Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/z-007.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 161 200'><path fill-rule='evenodd' d='M32 62Q33 53 54 59L61 60L62 56L56 55L64 49L71 55H66V61L81 64V58H76L84 52L91 58H85V63L119 53Q122 68 105 74Q136 99 104 115L111 176L107 177L96 151L92 123L79 123L69 172L65 177L69 82L33 66ZM100 77Q128 101 105 110L104 89Z'/></svg>") center / contain no-repeat;
+}
+img[src$="/exhibits/z-008.jpg"] {
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 200'><path fill-rule='evenodd' d='M29 54Q72 49 122 54L119 56Q100 58 101 98Q116 119 99 132L102 150L107 156Q85 174 44 157L51 146V133Q35 116 49 97Q51 59 29 55Z'/></svg>") center / contain no-repeat;
+}
+
+/* 馆藏原片留白较多，在展台内放大器物，缩略图保留原比例。 */
+#boardImage:is([src$="/b-005.jpg"], [src$="/b-007.jpg"], [src$="/b-009.jpg"],
+    [src$="/j-006.jpg"], [src$="/j-007.jpg"], [src$="/j-008.jpg"], [src$="/w-007.jpg"],
+    [src$="/z-005.jpg"], [src$="/z-006.jpg"], [src$="/z-008.jpg"]) {
+    scale: 1.22;
+}
+#boardImage[src$="/p-004.jpg"] {
+    scale: 1.45;
+    translate: 0 -10%;
+}
+
 /* 两张牛骨资料照保留右下角馆方署名，柔化周边底色。 */
 img[src$="/exhibits/o-002.jpg"] {
     mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 389 600'><filter id='soft'><feGaussianBlur stdDeviation='2'/></filter><path fill-rule='evenodd' filter='url(%23soft)' d='M160 68L186 82 186 93 210 111 214 120Q236 111 250 154L268 164 280 214 264 216 263 254 287 245 300 262 314 309Q337 419 317 453L315 482 303 486 299 480 287 485 286 494 307 505 308 525 239 540 152 538Q58 539 56 490L53 453 62 424 48 417 44 407 55 352 87 307 101 311 110 271 80 278 128 186Z M200 159L190 203 201 199Z'/><rect x='225' y='533' width='154' height='61' rx='5'/></svg>") center / contain no-repeat;

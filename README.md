@@ -41,7 +41,7 @@ sqlcmd -S 127.0.0.1,1433 -U sa -P 你的密码 -C -f 65001 -i db\demo.sql
 | 脚本 | 作用 |
 | --- | --- |
 | `db/exhibition.sql` | 建 `T_Category`（分类）和 `T_Exhibit`（展品）两张表及外键 |
-| `db/demo.sql` | 六个分类和二十一件商代展品，可选（[素材来源](src/main/webapp/images/credits.md)） |
+| `db/demo.sql` | 六个分类和四十二件商代展品，可选（[素材来源](src/main/webapp/images/credits.md)） |
 
 两个脚本都可以**重复执行**，表已存在或数据已在时不会重复插入，也不会删除已有数据。
 
