@@ -2,11 +2,13 @@
 
 《Web服务与RESTful技术》小组大作业。新组员按下面四步运行项目。
 
-准备好 Git、IntelliJ IDEA、JDK 21、SQL Server 和 Tomcat 10。
+准备好 IntelliJ IDEA、JDK 21、SQL Server、SSMS 和 Tomcat 10。使用 GitHub 协作时还需要 Git。
 
 <a id="clone"></a>
 
-## 1. 在 IDEA 克隆项目
+## 1. 在 IDEA 打开项目
+
+**收到 ZIP 的组员**先完整解压，再用 IDEA 打开包含 `pom.xml` 的文件夹，跳过克隆步骤。要参与 GitHub 提交，请使用下方的克隆方式。
 
 在 IDEA 首页点「克隆仓库」，粘贴下面的 URL，选择空目录，点「克隆」。如果提示登录 GitHub，按提示授权即可。仓库已公开，克隆无需先接受邀请；要推送代码仍需被邀请为协作者。
 
@@ -18,43 +20,41 @@ https://github.com/WhyChill0544/Web-Restful.git
 
 <a id="db"></a>
 
-## 2. 连接自己的数据库
+## 2. 用 SSMS 创建数据库
 
-1. 在 SQL Server 中新建 `restful` 数据库。已有同名库可跳过。
-2. 在 `src/main/resources/META-INF/` 下**复制** [persistence.xml.example](src/main/resources/META-INF/persistence.xml.example)，将副本命名为 `persistence.xml`，保留原文件。
-3. 只在副本里填写自己的数据库账号和密码，核对地址和端口（默认 `127.0.0.1:1433`）。
-4. 打开 [DatabaseCheck.java](src/test/java/restful/DatabaseCheck.java)，点 `main` 左侧的 ▶。看到 **`DB_OK:restful`** 就连上了。
+SQL Server 负责存数据，SSMS 是管理数据库的工具。只安装 SSMS 的同学还需要安装 SQL Server 数据库引擎。
+
+1. 打开 **SQL Server Management Studio（SSMS）**。如果没弹出连接窗口，在左侧「对象资源管理器」点「连接 → 数据库引擎」。
+2. 填写自己的服务器名称。本机默认实例可以填 `localhost`，如果装的是名为 `SQLEXPRESS` 的实例，就填 `localhost\SQLEXPRESS`。
+3. 选择「Windows 身份验证」，或选择「SQL Server 身份验证」并输入自己的数据库账号和密码，点「连接」。
+4. 在左侧展开「数据库」。已有 `restful` 就直接用。没有的话，右键「数据库 → 新建数据库」，名称填 `restful`，点「确定」。
 
 <a id="sql"></a>
 
-## 3. 建表并导入演示数据
+## 3. 建表、导入展品并检查连接
 
-**要看到完整的 6 个分类和 42 件展品，请按顺序执行下面两个脚本。** 图片已随仓库下载到 [images](src/main/webapp/images/)，无需另存。
+**第一次运行要按顺序执行两个脚本。** 在 SSMS 中按 `Ctrl + O` 打开项目 `db` 文件夹里的脚本，不要选中部分文字，按 `F5` 执行整个文件。
 
-Hibernate 不会自动建表（`hbm2ddl.auto=none`）。在 SQL Server Management Studio（SSMS）中连接自己的 SQL Server，依次打开两个脚本，分别按 F5 执行。也可以使用以下命令。
+| 顺序 | 打开的文件 | 执行后检查 |
+| --- | --- | --- |
+| 1 | [exhibition.sql](db/exhibition.sql) | 刷新「数据库 → restful → 表」，能看到 `dbo.T_Category` 分类表和 `dbo.T_Exhibit` 展品表 |
+| 2 | [demo.sql](db/demo.sql) | 查看下方「结果」。新库应有青铜器 9 件、玉器 8 件、甲骨 6 件、白陶 4 件、兵器 7 件、酒器 8 件，共 **42 件** |
 
-```text
-sqlcmd -S 127.0.0.1,1433 -U sa -P 你的密码 -C -f 65001 -i db\exhibition.sql
-sqlcmd -S 127.0.0.1,1433 -U sa -P 你的密码 -C -f 65001 -i db\demo.sql
-```
+[图片](src/main/webapp/images/)已经放在项目里，不用另下。[查看素材来源](src/main/webapp/images/credits.md)。之前建过表的组员可以直接重跑 `db/demo.sql` 补齐缺少的展品。网页上自己上传的图片保存在本机，不会随 Git 同步。
 
-| 脚本 | 作用 |
-| --- | --- |
-| `db/exhibition.sql` | 建 `T_Category`（分类）和 `T_Exhibit`（展品）两张表及外键 |
-| `db/demo.sql` | 导入分类、展品介绍和图片路径（[素材来源](src/main/webapp/images/credits.md)） |
+**让 IDEA 连上同一个数据库**
 
-两个脚本都可以**重复执行**，表已存在或数据已在时不会重复插入，也不会删除已有数据。
+1. 在 `src/main/resources/META-INF/` 下复制 [persistence.xml.example](src/main/resources/META-INF/persistence.xml.example)，把副本改名为 `persistence.xml`，保留原文件。
+2. 在副本中填写自己的 SQL Server 登录名和密码，核对地址、端口和库名。项目默认连接 `127.0.0.1:1433`，库名是 `restful`。即使 SSMS 用 Windows 身份验证登录，项目当前配置仍需要可用的 SQL Server 账号。
+3. 在 IDEA 里运行 [DatabaseCheck.java](src/test/java/restful/DatabaseCheck.java) 的 `main` 方法。控制台出现 **`DB_OK:restful`** 表示连接成功。
 
-已有旧版数据的组员拉取更新后，可重跑 `db/demo.sql` 更新原始展签。脚本会保留已编辑的介绍，并补回缺失的演示记录。通过网页自行上传的图片只保存在本机，不会随 Git 同步。
-
-> 用 `sqlcmd` 时务必带 `-f 65001`，否则中文语句会因为编码问题被跳过而不报错。
-> 用 SSMS 直接打开文件执行则不需要这个参数。
+配置完成后可以关闭 SSMS，保持 SQL Server 服务运行即可。
 
 <a id="run"></a>
 
 ## 4. 选择自己的 Tomcat 并运行
 
-刚克隆时，IDEA 顶部显示的 **Tomcat-Template** 是共享运行模板。按下面的步骤配置一次即可。
+打开项目后，IDEA 顶部显示的 **Tomcat-Template** 是共享运行模板。按下面的步骤配置一次即可。
 
 1. 在「服务器」页打开 **「应用程序服务器」下拉框，选择自己电脑上的 Tomcat**，例如 `Tomcat 10.0.27`。没找到自己的版本时，点「配置 → ＋ → Tomcat 服务器」，选择本机 Tomcat 安装目录。
 2. 点「确定」，再点顶部的 ▶ 运行。
@@ -92,3 +92,15 @@ sqlcmd -S 127.0.0.1,1433 -U sa -P 你的密码 -C -f 65001 -i db\demo.sql
 **同步其他组员的代码**
 
 先提交手头改动，切到 `main` 按 `Ctrl + T`。再切回自己的分支，点分支菜单中的 `main` →「将 main 合并到当前分支」。
+
+<details>
+<summary>可选：用 sqlcmd 代替 SSMS 执行脚本</summary>
+
+已在 SSMS 中执行过脚本的同学可以跳过。先建好 `restful` 数据库，在项目根目录运行下面的命令。将服务器地址、端口和登录名换成自己的，按提示输入密码。保留 `-f 65001` 以便按 UTF-8 读取中文。
+
+```text
+sqlcmd -S 127.0.0.1,1433 -U 你的登录名 -C -f 65001 -b -i db\exhibition.sql
+sqlcmd -S 127.0.0.1,1433 -U 你的登录名 -C -f 65001 -b -i db\demo.sql
+```
+
+</details>
