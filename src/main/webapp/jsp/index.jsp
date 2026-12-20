@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>刻与铸｜商朝文物展</title>
     <link rel="icon" type="image/svg+xml" href="<%=basePath%>/images/default.svg?v=ding2">
-    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang20">
+    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang25">
     <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang19">
     <script src="<%=basePath%>/js/jquery/jquery.min.js"></script>
     <script src="<%=basePath%>/js/main.js"></script>
@@ -26,6 +26,7 @@
         <span class="brand">刻与铸</span>
         <span class="brand-sep">商朝文物展</span>
     </button>
+    <div class="toast" id="toast" role="status" aria-atomic="true"></div>
     <button id="backHome" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M2 11 12 3 22 11M5 9V21H10V14H14V21H19V9"/>
@@ -53,20 +54,20 @@
                     <img id="coverImage" src="<%=basePath%>/images/exhibits/b-001.jpg" alt="“妇好”青铜鸮尊">
                 </div>
                 <div class="cover-copy">
-                    <div class="cover-eyebrow">刻与铸</div>
+                    <div class="cover-eyebrow" id="collectionSummary">商代图录</div>
                     <h1 class="cover-title">商朝文物展<span class="seal" aria-hidden="true">殷墟</span></h1>
                     <div class="cover-sub" aria-hidden="true">
                         <span>SHANG</span><span>CHAO</span><span>WEN</span><span>WU</span><span>ZHAN</span>
                     </div>
                     <p class="cover-lede">循青铜之纹，读甲骨之辞</p>
-                    <button id="enterHall" type="button" disabled>进入展厅<span aria-hidden="true"></span></button>
+                    <button id="enterHall" type="button" disabled>进入展厅</button>
                 </div>
             </div>
         </section>
 
         <!-- 分类展板 -->
         <section id="viewBoard" class="hidden">
-            <div class="board" aria-label="分类展板">
+            <div class="board" role="region" aria-label="分类展板">
                 <div class="board-stage">
                     <div class="stage-inscription" aria-hidden="true">
                         <span>商</span><b id="stageCategory"></b>
@@ -80,9 +81,9 @@
                         <img class="empty-mark" src="<%=basePath%>/images/exhibits/b-003.jpg" alt="">
                     </div>
                     <div class="board-nav" role="group" aria-label="浏览同类展品">
-                        <button class="page-turn" id="btnPrev" disabled>前一项</button>
+                        <button class="page-turn" id="btnPrev" title="前一项（←）" aria-keyshortcuts="ArrowLeft" disabled>前一项</button>
                         <div id="boardThumbnails"></div>
-                        <button class="page-turn" id="btnNext" disabled>后一项</button>
+                        <button class="page-turn" id="btnNext" title="后一项（→）" aria-keyshortcuts="ArrowRight" disabled>后一项</button>
                     </div>
                 </div>
                 <div class="board-page">
@@ -102,7 +103,7 @@
                         <div class="empty-text" role="status">本类尚无展品</div>
                         <div class="empty-action">选择「新增」添加第一件展品</div>
                     </div>
-                    <div id="exhibitDesc" tabindex="0" aria-label="展品介绍"></div>
+                    <div id="exhibitDesc" role="region" tabindex="0" aria-label="展品介绍"></div>
                     <div class="board-actions">
                         <button class="btn btn-primary" id="btnAdd" aria-label="新增展品">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M12 4V20"/></svg>新增
@@ -121,38 +122,39 @@
             </div>
 
             <!-- 新增 / 修改表单 -->
-            <div class="editor hidden" id="exhibitEditor" role="dialog" aria-labelledby="exhibitEditorTitle">
+            <dialog class="editor" id="exhibitEditor" aria-labelledby="exhibitEditorTitle">
                 <h3 class="editor-title" id="exhibitEditorTitle">新增展品</h3>
                 <div class="field">
-                    <label for="fCode">展品编号</label>
-                    <input type="text" id="fCode" required maxlength="20" placeholder="例如 B-005">
+                    <label for="fCode">展品编号<span class="required">必填</span></label>
+                    <input type="text" id="fCode" required aria-errormessage="exhibitValidation" maxlength="20" placeholder="同一分类内不可重复">
                 </div>
                 <div class="field">
-                    <label for="fName">展品名称</label>
-                    <input type="text" id="fName" required maxlength="80" placeholder="例如 青铜爵">
+                    <label for="fName">展品名称<span class="required">必填</span></label>
+                    <input type="text" id="fName" required aria-errormessage="exhibitValidation" maxlength="80" placeholder="请输入展品名称">
                 </div>
                 <div class="field">
-                    <span>所属分类</span>
+                    <span>所属分类<span class="field-hint">自动填入</span></span>
                     <span id="fCategory"></span>
                 </div>
                 <div class="field description-field">
                     <label for="fDesc">展品介绍</label>
-                    <span class="field-hint" id="formatHint">可输入纯文字或 HTML，如 &lt;p&gt;分段&lt;/p&gt;、&lt;strong&gt;重点&lt;/strong&gt;、&lt;a href="https://..."&gt;链接&lt;/a&gt;</span>
+                    <span class="field-hint" id="formatHint">支持纯文字和 HTML。用 &lt;p&gt; 分段，&lt;strong&gt; 标出重点，&lt;a&gt; 添加链接。</span>
                     <textarea id="fDesc" aria-describedby="formatHint" placeholder="写下这件器物的观察线索"></textarea>
                 </div>
                 <div class="editor-actions">
+                    <span id="exhibitValidation" class="editor-feedback" role="alert"></span>
+                    <button class="btn" id="btnCancel">取消</button>
                     <button class="btn btn-primary" id="btnSave">保存</button>
-                    <button class="btn btn-ghost" id="btnCancel">取消</button>
                 </div>
-            </div>
+            </dialog>
 
             <!-- 上传图片 -->
-            <div class="editor hidden" id="uploadEditor" role="dialog" aria-labelledby="uploadTitle">
+            <dialog class="editor" id="uploadEditor" aria-labelledby="uploadTitle" aria-describedby="uploadTarget">
                 <h3 class="editor-title" id="uploadTitle">上传图片</h3>
                 <div class="field-hint" id="uploadTarget"></div>
                 <div class="file-row">
                     <label class="file-choice">
-                        <span>浏览…</span>
+                        <span>选择图片</span>
                         <input type="file" id="fFile" accept="image/jpeg,image/png,image/gif" aria-label="选择展品图片" aria-describedby="uploadHint">
                     </label>
                     <span id="exhibitFilename" aria-live="polite">未选择文件</span>
@@ -160,10 +162,11 @@
                 <div class="field-hint" id="uploadHint">支持 JPG、PNG、GIF，最大 5 MB。选好图片后可预览。</div>
                 <img id="exhibitPreview" class="preview hidden" alt="待上传图片预览">
                 <div class="editor-actions">
+                    <span class="editor-feedback" role="alert"></span>
+                    <button class="btn" id="btnUploadCancel">取消</button>
                     <button class="btn btn-primary" id="btnUploadSave" disabled>上传</button>
-                    <button class="btn btn-ghost" id="btnUploadCancel">取消</button>
                 </div>
-            </div>
+            </dialog>
         </section>
 
         <!-- 分类管理 -->
@@ -171,22 +174,25 @@
             <div class="mgr-tools hidden" id="iconEditor" role="group" aria-label="上传分类图标">
                 <span class="icon-target">ID <b id="iconTarget"></b><span id="iconTitle"></span></span>
                 <label class="file-choice">
-                    <span>浏览…</span>
-                    <input type="file" id="cFile" accept="image/jpeg,image/png,image/gif" aria-label="选择分类图标" aria-describedby="iconFilename">
+                    <span>选择图标</span>
+                    <input type="file" id="cFile" accept="image/jpeg,image/png,image/gif" aria-label="选择分类图标" aria-describedby="iconFilename iconHint">
                 </label>
-                <span id="iconFilename" aria-live="polite"></span>
-                <img id="categoryPreview" class="hidden" alt="待上传图标预览">
+                <div class="icon-file">
+                    <span id="iconFilename" aria-live="polite"></span>
+                    <span class="field-hint" id="iconHint"></span>
+                </div>
+                <img id="categoryPreview" class="preview hidden" alt="待上传图标预览">
                 <div class="mgr-buttons">
-                    <button id="btnIconSave" disabled>上传</button>
                     <button id="btnIconCancel">取消</button>
+                    <button id="btnIconSave" disabled>上传</button>
                 </div>
             </div>
-            <div class="mgr-tools" id="categoryConsole">
+            <div class="mgr-tools" id="categoryConsole" role="group" aria-label="分类信息">
                 <label class="mgr-id">ID
                     <input type="text" id="cId" readonly tabindex="-1" placeholder="自动">
                 </label>
-                <label>分类编号<input type="text" id="cCode" required maxlength="20"></label>
-                <label>分类标题<input type="text" id="cTitle" required maxlength="50"></label>
+                <label>分类编号<input type="text" id="cCode" required aria-errormessage="categoryValidation" maxlength="20" placeholder="必填"></label>
+                <label>分类标题<input type="text" id="cTitle" required aria-errormessage="categoryValidation" maxlength="50" placeholder="必填"></label>
                 <div class="mgr-buttons">
                     <button id="btnRefresh">刷新列表</button>
                     <button id="btnAddCategory">添加记录</button>
@@ -226,6 +232,7 @@
                 </div>
                 <div class="mgr-status">
                     <div role="status">服务器反馈信息：<span id="categoryFeedback"></span></div>
+                    <span id="categoryValidation" role="alert"></span>
                     <span id="categoryCount"></span>
                 </div>
             </div>
@@ -238,8 +245,6 @@
     <div>江西财经大学 · 软件与物联网工程学院 · Web服务与RESTful技术</div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-atomic="true"></div>
-
-<script src="<%=basePath%>/js/exhibition.js?v=shang20"></script>
+<script src="<%=basePath%>/js/exhibition.js?v=shang25"></script>
 </body>
 </html>
