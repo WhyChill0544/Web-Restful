@@ -115,31 +115,22 @@ $(document).ready(function () {
         "builtin:pottery.svg": "exhibits/p-001.jpg"
     };
 
-    // 导航和管理表共用首张展品照片。空分类用自选图标或默认方鼎。
-    function setCategoryPhoto(category, items) {
-        if (items) {
-            var photo = items.find(function (item) { return item.photo; });
-            category.firstPhoto = photo ? photo.photo : "";
-            category.count = items.length;
-        }
+    // 导航和管理列表共用分类图标，展品换图、排序不影响它。
+    function setCategoryIcon(category) {
         var key = category.icon || "builtin:default.svg";
-        var fallback = assetUrl(builtinIcons[key] || key);
-        var src = category.firstPhoto ? assetUrl(category.firstPhoto) : fallback;
-        $(".category-photo[data-id='" + category.id + "']").each(function () {
-            var $img = $(this);
-            if ($img.attr("src") === src) return;
-            $img.off("error").on("error", function () {
-                if ($img.attr("src") !== fallback) {
-                    $img.attr("src", fallback);
-                } else {
-                    $img.off("error").attr("src", assetUrl("builtin:default.svg") + "?v=ding2");
-                }
-            }).attr("src", src);
-        });
-        if (category.count != null) {
-            $("#navCategories [data-id='" + category.id + "'] .nav-count")
-                .text(category.count ? category.count + " 件展品" : "暂无展品");
+        // 旧演示库的兵器、酒器只有通用默认键，保留各自的固定配图。
+        if (key === "builtin:default.svg") {
+            if (category.code === "W") key = "exhibits/w-001.jpg";
+            if (category.code === "Z") key = "exhibits/z-001.jpg";
         }
+        $(".category-photo[data-id='" + category.id + "']").one("error", function () {
+            $(this).attr("src", assetUrl("builtin:default.svg") + "?v=ding2");
+        }).attr("src", assetUrl(builtinIcons[key] || key));
+    }
+
+    function updateCategoryCount(category) {
+        $("#navCategories [data-id='" + category.id + "'] .nav-count")
+            .text(category.count ? category.count + " 件展品" : "暂无展品");
     }
 
     function updateCover() {
@@ -162,7 +153,8 @@ $(document).ready(function () {
                 .append($("<small>").addClass("nav-count").attr("aria-hidden", "true"));
             $a.append($icon, $text);
             $wrap.append($a);
-            setCategoryPhoto(c);
+            setCategoryIcon(c);
+            updateCategoryCount(c);
         });
         if (!state.categories.length)
             $wrap.append($("<div id='navStatus'>").text("暂无分类"));
@@ -261,7 +253,10 @@ $(document).ready(function () {
             onResult(response, function (res) {
                 state.exhibits = res.data || [];
                 renderThumbnails();
-                setCategoryPhoto(category, state.exhibits);
+                category.count = state.exhibits.length;
+                var first = state.exhibits.find(function (item) { return item.photo; });
+                category.firstPhoto = first ? first.photo : null;
+                updateCategoryCount(category);
                 updateCover();
                 state.index = 0;
                 if (keepId) {
@@ -727,9 +722,7 @@ $(document).ready(function () {
             success: function (response) {
                 onResult(response, function (res) {
                     if (seq === previewSeq) resetUploadEditors();
-                    var category = findCategory(targetId);
-                    var note = category && category.firstPhoto ? "。导航和列表优先显示展品首图。" : "";
-                    loadCategories(res.description + note);
+                    loadCategories(res.description);
                 }, categoryError);
             },
             error: function (xhr) {
@@ -866,9 +859,6 @@ $(document).ready(function () {
             $("#iconTarget").text(id);
             var category = findCategory(id);
             $("#iconTitle").text(category.title).attr("title", category.title);
-            $("#iconHint").text(category.firstPhoto
-                ? "本类优先显示展品首图，无图时显示此图标。"
-                : "此图标将显示在分类导航和管理列表中。");
             $("#iconFilename").text("JPG、PNG 或 GIF，最大 5 MB");
             $("#cFile").trigger("focus");
         }

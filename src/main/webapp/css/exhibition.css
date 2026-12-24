@@ -138,6 +138,7 @@ button:active:not(:disabled) { filter: brightness(.9); }
 #backHome svg { width: 19px; margin-right: 9px; }
 .cover-foot {
     flex: 0 0 auto;
+    justify-content: center;
     border-top: 1px solid var(--gold-soft);
     padding-block: 6px;
     gap: 8px 20px;
@@ -150,26 +151,32 @@ button:active:not(:disabled) { filter: brightness(.9); }
 .members {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 6px 9px;
+    row-gap: 8px;
+    margin-top: clamp(20px, 4vh, 48px);
+    font-size: clamp(14px, 1.08vw, 19px);
+    line-height: 1.5;
     color: var(--gold);
+    text-shadow: 0 1px 4px #041d1a;
 }
-.members strong { font-family: var(--font-song); letter-spacing: .12em; }
+.members strong {
+    margin-right: 1.2em;
+    font-family: var(--font-song);
+    letter-spacing: .14em;
+}
 .member {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 3px 10px;
+    padding-inline: clamp(12px, 1.3vw, 24px);
     color: var(--ivory);
-    background: #fff5de08;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    border-left: 1px solid #edca8266;
+    letter-spacing: .1em;
     white-space: nowrap;
 }
 .member b {
-    font: .95em var(--font-mono);
+    display: block;
+    font: .95em/1.45 var(--font-mono);
     color: var(--gold);
-    letter-spacing: .04em;
+    letter-spacing: .06em;
 }
 
 .stage {
@@ -279,7 +286,7 @@ button:active:not(:disabled) { filter: brightness(.9); }
 #viewCover {
     overflow: hidden;
     background: url("../images/grain.svg"),
-                url("../images/hills.svg") bottom / 100% 40% no-repeat,
+                url("../images/hills.svg") bottom / 100% 28% no-repeat,
                 url("../images/clouds.svg") center / 100% 100% no-repeat,
                 radial-gradient(ellipse at 25% 52%,#547d65,transparent 46%),
                 linear-gradient(160deg,#0c342f 5%,#225448 49%,#0b302e 88%);

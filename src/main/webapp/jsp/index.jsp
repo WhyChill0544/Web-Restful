@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>刻与铸｜商朝文物展</title>
     <link rel="icon" type="image/svg+xml" href="<%=basePath%>/images/default.svg?v=ding2">
-    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang28">
+    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang30">
     <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang19">
     <script src="<%=basePath%>/js/jquery/jquery.min.js"></script>
     <script src="<%=basePath%>/js/main.js"></script>
@@ -61,6 +61,10 @@
                     </div>
                     <p class="cover-lede">循青铜之纹，读甲骨之辞</p>
                     <button id="enterHall" type="button" disabled>进入展厅</button>
+                    <div class="members">
+                        <strong>策展小组</strong>
+                        <span class="member">待补充</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -179,7 +183,7 @@
                 </label>
                 <div class="icon-file">
                     <span id="iconFilename" aria-live="polite"></span>
-                    <span class="field-hint" id="iconHint"></span>
+                    <span class="field-hint" id="iconHint">上传后同步更新左侧导航和分类列表。</span>
                 </div>
                 <img id="categoryPreview" class="preview hidden" alt="待上传图标预览">
                 <div class="mgr-buttons">
@@ -241,13 +245,9 @@
 </div>
 
 <footer class="cover-foot">
-    <div class="members">
-        <strong>策展小组</strong>
-        <span class="member">待补充</span>
-    </div>
     <div>江西财经大学 · 软件与物联网工程学院 · Web服务与RESTful技术</div>
 </footer>
 
-<script src="<%=basePath%>/js/exhibition.js?v=shang28"></script>
+<script src="<%=basePath%>/js/exhibition.js?v=shang29"></script>
 </body>
 </html>
