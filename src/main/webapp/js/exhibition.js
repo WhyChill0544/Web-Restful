@@ -571,22 +571,22 @@ $(document).ready(function () {
         }, true);
     }
 
-    /* ---------------- 展品图片上传 ---------------- */
+    // 只在提交时将文件名转为 ASCII，避免 RESTEasy 解析中文文件名时丢失文件字段。
+    function appendImage(fd, file) {
+        fd.append("file", file, file.name.replace(/[^\w.-]/g, "_"));
+    }
 
     function uploadExhibitPhoto() {
-        // 目标在打开上传面板时就锁定, 不随切换展品而改变,
-        // 避免把一件展品的图传到另一件.
-        var targetId = $("#uploadEditor").attr("data-target-id");
+        var targetId = $("#uploadEditor").attr("data-target-id"); // 打开弹窗时锁定的展品 ID
         var cat = state.currentCategory;
-        if (!targetId || !cat) { toast("请先选择要换图的展品", true); return false; }
-
         var input = $("#fFile")[0];
+        if (!targetId || !cat) { toast("请先选择要换图的展品", true); return false; }
         if (!input.files || !input.files.length) { toast("请选择图片文件", true); return false; }
 
         var fd = new FormData();
         fd.append("id", targetId);
         fd.append("categoryId", cat.id);
-        fd.append("file", input.files[0]);
+        appendImage(fd, input.files[0]);
 
         var seq = previewSeq;
         submitting("#btnUploadSave", true);
@@ -711,7 +711,7 @@ $(document).ready(function () {
 
         var fd = new FormData();
         fd.append("id", targetId);
-        fd.append("file", input.files[0]);
+        appendImage(fd, input.files[0]);
 
         var seq = previewSeq;
         submitting("#btnIconSave", true);

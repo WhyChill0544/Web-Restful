@@ -245,6 +245,6 @@
     <div>江西财经大学 · 软件与物联网工程学院 · Web服务与RESTful技术</div>
 </footer>
 
-<script src="<%=basePath%>/js/exhibition.js?v=shang25"></script>
+<script src="<%=basePath%>/js/exhibition.js?v=shang26"></script>
 </body>
 </html>
