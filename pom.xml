@@ -60,14 +60,6 @@
             <version>3.2.0-M2</version>
         </dependency>
 
-        <!-- https://mvnrepository.com/artifact/org.projectlombok/lombok required-->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>1.18.32</version>
-            <scope>provided</scope>
-        </dependency>
-
         <!-- https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api required-->
         <dependency>
             <groupId>jakarta.servlet</groupId>

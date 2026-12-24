@@ -73,6 +73,7 @@ $(document).ready(function () {
     }
 
     function failMessage(xhr, fallback) {
+        if (xhr && xhr.statusText === "timeout") return "请求超时，请刷新确认结果后再重试";
         if (!xhr || xhr.status === 0) return "网络请求失败，请确认服务已启动";
         if (xhr.responseJSON && xhr.responseJSON.description) return xhr.responseJSON.description;
         return fallback || ("请求失败（" + xhr.status + "）");
@@ -594,6 +595,7 @@ $(document).ready(function () {
             url: api("/upload/exhibit"),
             method: "POST",
             data: fd,
+            timeout: 30000,
             processData: false,
             contentType: false,
             success: function (response) {
@@ -719,6 +721,7 @@ $(document).ready(function () {
             url: api("/upload/category"),
             method: "POST",
             data: fd,
+            timeout: 30000,
             processData: false,
             contentType: false,
             success: function (response) {
