@@ -184,7 +184,7 @@ $(document).ready(function () {
 
     // 增删改或上传后自动重查列表，保留本次操作的服务器反馈。
     var categoryRequest = 0;
-    function loadCategories(actionMessage) {
+    function loadCategories(actionMessage, addedId) {
         var token = ++categoryRequest;
         categoryFeedback(actionMessage || "正在查询…");
         $("#navStatus").text("正在加载展品…");
@@ -212,6 +212,10 @@ $(document).ready(function () {
                     state.categories = categories;
                     renderCategoryTable();
                     renderNav();
+                }
+                if (addedId && state.view === "manage") {
+                    var row = $("#categoryBody tr[data-id='" + addedId + "']")[0];
+                    if (row) row.scrollIntoView({ block: "nearest" });
                 }
                 updateCover();
                 categoryFeedback(actionMessage || res.description);
@@ -674,7 +678,7 @@ $(document).ready(function () {
             submitting(button, false);
             onResult(response, function (res) {
                 editCategory(null);
-                loadCategories(res.description);
+                loadCategories(res.description, editId ? null : res.data.id);
                 $("#cCode").trigger("focus");
             }, categoryError);
         }, function (xhr) {

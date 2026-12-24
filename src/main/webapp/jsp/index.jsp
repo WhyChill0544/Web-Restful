@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>刻与铸｜商朝文物展</title>
     <link rel="icon" type="image/svg+xml" href="<%=basePath%>/images/default.svg?v=ding2">
-    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang31">
+    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang32">
     <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang19">
     <script src="<%=basePath%>/js/jquery/jquery.min.js"></script>
     <script src="<%=basePath%>/js/main.js"></script>
@@ -248,6 +248,6 @@
     <div>江西财经大学 · 软件与物联网工程学院 · Web服务与RESTful技术</div>
 </footer>
 
-<script src="<%=basePath%>/js/exhibition.js?v=shang29"></script>
+<script src="<%=basePath%>/js/exhibition.js?v=shang32"></script>
 </body>
 </html>
