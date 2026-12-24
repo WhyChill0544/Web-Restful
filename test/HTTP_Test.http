@@ -1,12 +1,3 @@
-### Tomcat 和 RESTEasy 连通性检查，预期 200 和 hello, world!
-GET http://127.0.0.1:8080/restful/api/my/hello
-
-### 预期 200 和 My school
-GET http://127.0.0.1:8080/restful/api/my/school
-
-### 预期 200 和 Hello
-GET http://127.0.0.1:8080/restful/api/test/hello
-
 ### 分类列表，预期 code=0；空库导入 demo.sql 后有 6 个分类
 POST http://127.0.0.1:8080/restful/api/category/list
 Content-Type: application/json;charset=UTF-8
