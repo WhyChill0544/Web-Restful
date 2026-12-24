@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>刻与铸｜商朝文物展</title>
     <link rel="icon" type="image/svg+xml" href="<%=basePath%>/images/default.svg?v=ding2">
-    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang32">
+    <link rel="stylesheet" href="<%=basePath%>/css/exhibition.css?v=shang33">
     <link rel="stylesheet" href="<%=basePath%>/css/silhouettes.css?v=shang19">
     <script src="<%=basePath%>/js/jquery/jquery.min.js"></script>
     <script src="<%=basePath%>/js/main.js"></script>
@@ -61,10 +61,6 @@
                     </div>
                     <p class="cover-lede">循青铜之纹，读甲骨之辞</p>
                     <button id="enterHall" type="button" disabled>进入展厅</button>
-                    <div class="members">
-                        <strong>组员信息</strong>
-                        <span class="member">待补充</span>
-                    </div>
                 </div>
             </div>
         </section>

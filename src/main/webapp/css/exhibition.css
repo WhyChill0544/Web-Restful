@@ -148,52 +148,6 @@ button:active:not(:disabled) { filter: brightness(.9); }
     color: #d6c8a7;
 }
 
-.members {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    row-gap: 8px;
-    margin-top: clamp(20px, 4vh, 48px);
-    font-size: clamp(14px, 1.08vw, 19px);
-    line-height: 1.5;
-    color: var(--gold);
-    text-shadow: 0 1px 4px #041d1a;
-}
-.members strong {
-    margin-right: 1.2em;
-    font-family: var(--font-song);
-    letter-spacing: .14em;
-}
-.member {
-    padding-inline: clamp(9px, 1vw, 18px);
-    color: var(--ivory);
-    border-left: 1px solid #edca8266;
-    letter-spacing: .1em;
-    white-space: nowrap;
-}
-.member small {
-    display: inline-block;
-    margin-right: .5em;
-    padding: 0 .35em;
-    border: 1px solid #edca8270;
-    border-radius: 3px;
-    color: var(--gold);
-    font: normal max(12px, .8em)/1.45 var(--font-song);
-    letter-spacing: .06em;
-}
-.member .leader {
-    background: var(--cinnabar);
-    color: var(--ivory);
-}
-.member b {
-    display: block;
-    margin-top: 3px;
-    font: .95em/1.45 var(--font-mono);
-    color: var(--gold);
-    letter-spacing: .06em;
-}
-
 .stage {
     position: relative;
     display: grid;
